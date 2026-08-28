@@ -1,28 +1,61 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>Vector Labs AI - Driving License Practice Platform</title>
+    <meta name="description" content="South Korea Driving License Exam Practice Platform. Multilingual support for Sinhala, English, and Korean.">
+    <meta name="theme-color" content="#020617">
+    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Google Fonts -->
+    
+    <!-- Google Fonts: Outfit & Noto Sans Sinhala -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     
     <style>
         body {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Outfit', 'Iskoola Pota', 'Iskole Pota', 'Noto Sans Sinhala', sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
+
         /* Glassmorphism custom styles */
         .glass-panel {
-            background: rgba(30, 41, 59, 0.75);
-            backdrop-filter: blur(16px);
-            -webkit-backdrop-filter: blur(16px);
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
             border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.45);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
         }
         .glass-btn {
             background: rgba(255, 255, 255, 0.03);
@@ -31,14 +64,14 @@
         }
         .glass-btn:hover:not(:disabled) {
             background: rgba(255, 255, 255, 0.08);
-            border-color: rgba(255, 255, 255, 0.15);
+            border-color: rgba(255, 255, 255, 0.18);
         }
         
         /* Keyframe Animations */
         @keyframes fadeInUp {
             from {
                 opacity: 0;
-                transform: translateY(30px) scale(0.97);
+                transform: translateY(20px) scale(0.98);
             }
             to {
                 opacity: 1;
@@ -60,67 +93,9 @@
                 box-shadow: 0 0 15px rgba(99, 102, 241, 0.2);
             }
             50% {
-                box-shadow: 0 0 30px rgba(99, 102, 241, 0.6);
+                box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
             }
         }
-        .animate-fade-in-up {
-            animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-        }
-        .animate-logo {
-            animation: logoScale 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s forwards;
-            opacity: 0;
-        }
-        .animate-pulse-glow {
-            animation: pulseGlow 2s infinite ease-in-out;
-        }
-
-        /* Custom scrollbar for options */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: rgba(255, 255, 255, 0.02);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 3px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: rgba(255, 255, 255, 0.2);
-        }
-
-        /* Redesigned Welcome Page custom styles */
-        .service-card {
-            background: rgba(15, 23, 42, 0.45);
-            border: 1px solid rgba(255, 255, 255, 0.06);
-            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
-            position: relative;
-            overflow: hidden;
-        }
-        .service-card:hover {
-            transform: translateY(-6px);
-            background: rgba(30, 41, 59, 0.7);
-            border-color: rgba(99, 102, 241, 0.35);
-            box-shadow: 0 20px 40px -15px rgba(99, 102, 241, 0.3);
-        }
-        
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(130deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.05) 50%, transparent 100%);
-            opacity: 0;
-            transition: opacity 0.4s ease;
-            pointer-events: none;
-        }
-        .service-card:hover::before {
-            opacity: 1;
-        }
-
-        /* Floating badge glow animation */
         @keyframes badgeGlow {
             0%, 100% {
                 box-shadow: 0 0 10px rgba(168, 85, 247, 0.2);
@@ -131,461 +106,635 @@
                 border-color: rgba(168, 85, 247, 0.8);
             }
         }
-        .animate-badge-glow {
-            animation: badgeGlow 2.5s infinite ease-in-out;
-        }
-
-        /* Subtle float animation for graphics */
         @keyframes subtleFloat {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-8px); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-logo {
+            animation: logoScale 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+        .animate-pulse-glow {
+            animation: pulseGlow 2s infinite ease-in-out;
+        }
+        .animate-badge-glow {
+            animation: badgeGlow 2.5s infinite ease-in-out;
         }
         .animate-float {
             animation: subtleFloat 4s infinite ease-in-out;
         }
+
+        /* Modern Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Service Card hover states */
+        .service-card {
+            background: rgba(15, 23, 42, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.07);
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .service-card:hover {
+            transform: translateY(-4px);
+            background: rgba(30, 41, 59, 0.75);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 16px 36px -10px rgba(99, 102, 241, 0.25);
+        }
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.05) 50%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        /* Mobile layout adjustments */
+        @media (max-width: 767px) {
+            .mobile-bottom-padding {
+                padding-bottom: 90px;
+            }
+        }
     </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen relative overflow-x-hidden flex flex-col">
+<body class="bg-slate-950 text-slate-100 min-h-screen relative overflow-x-hidden flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
-    <!-- Decorative glowing background blobs -->
-    <div class="absolute -top-40 -left-40 w-96 h-96 bg-blue-600/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute top-1/3 -right-40 w-96 h-96 bg-purple-600/10 rounded-full blur-[120px] pointer-events-none"></div>
-    <div class="absolute -bottom-40 left-1/3 w-96 h-96 bg-emerald-600/10 rounded-full blur-[120px] pointer-events-none"></div>
+    <!-- Hidden Checkboxes for internal state machine -->
+    <input type="checkbox" id="chk-sinhala" checked class="hidden">
+    <input type="checkbox" id="chk-english" class="hidden">
+    <input type="checkbox" id="chk-korean" class="hidden">
 
-    <!-- MAIN HEADER -->
-    <header class="w-full max-w-6xl mx-auto px-4 pt-6 pb-2 z-10">
-        <div class="flex flex-col md:flex-row justify-between items-center gap-4 border-b border-slate-800 pb-4">
-            <div class="flex items-center gap-3">
-                <div class="bg-gradient-to-tr from-blue-600 to-indigo-600 p-2.5 rounded-xl shadow-lg shadow-indigo-600/30">
-                    <i class="fa-solid fa-car-side text-2xl text-white"></i>
+    <!-- Ambient background light effects -->
+    <div class="fixed -top-40 -left-40 w-96 h-96 bg-blue-600/15 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed top-1/3 -right-40 w-96 h-96 bg-purple-600/15 rounded-full blur-[130px] pointer-events-none z-0"></div>
+    <div class="fixed -bottom-40 left-1/3 w-96 h-96 bg-emerald-600/15 rounded-full blur-[130px] pointer-events-none z-0"></div>
+
+    <!-- MAIN HEADER (Wide Screen Full Width Layout) -->
+    <header class="w-full max-w-7xl mx-auto px-4 pt-4 md:pt-6 pb-3 z-20">
+        <div class="glass-panel rounded-2xl p-3 md:p-4 flex flex-col md:flex-row justify-between items-center gap-3 shadow-xl">
+            <!-- Brand Logo & Title -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
+                <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+                    <div class="bg-gradient-to-tr from-blue-600 via-indigo-600 to-purple-600 p-2.5 rounded-xl shadow-lg shadow-indigo-600/30 flex items-center justify-center">
+                        <i class="fa-solid fa-car-side text-xl md:text-2xl text-white"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <h1 class="text-lg md:text-xl font-black tracking-wider bg-gradient-to-r from-blue-400 via-indigo-200 to-purple-400 bg-clip-text text-transparent">VECTOR LABS AI</h1>
+                            <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-indigo-950/80 border border-indigo-500/40 text-indigo-300">v2.1</span>
+                        </div>
+                        <p class="text-[11px] md:text-xs text-slate-400 font-medium">South Korea Driving License Exam Platform</p>
+                    </div>
                 </div>
-                <div>
-                    <h1 class="text-xl font-bold tracking-wider bg-gradient-to-r from-blue-400 via-indigo-200 to-purple-400 bg-clip-text text-transparent">VECTOR LABS AI</h1>
-                    <p class="text-xs text-slate-400 font-medium">South Korea Driving License Exam Practice</p>
-                </div>
+
+                <!-- External Link Button Mobile Header -->
+                <a href="https://thathsaralabs.github.io/vl/" target="_blank" rel="noopener noreferrer" class="md:hidden p-2 bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/30 rounded-xl border border-indigo-500/30 text-xs font-bold transition-all" title="Company Website">
+                    <i class="fa-solid fa-globe"></i>
+                </a>
             </div>
             
-            <div class="flex flex-wrap items-center justify-center gap-3">
-                <!-- Company Website Button -->
-                <a href="https://thathsaralabs.github.io/vl/" target="_blank" class="px-4 py-2 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white rounded-xl text-xs font-bold shadow-lg shadow-indigo-600/20 active:scale-[0.98] transition-all flex items-center gap-1.5">
-                    <i class="fa-solid fa-house-laptop"></i> Company Webpage
-                </a>
-
-                <!-- Language filter panel (hidden on welcome screen, shown on quiz) -->
-                <div id="lang-filter-panel" class="flex items-center gap-2 bg-slate-900/80 p-1.5 rounded-xl border border-slate-800/80 hidden">
-                    <span class="text-xs text-slate-400 px-2 font-semibold"><i class="fa-solid fa-language mr-1"></i> Languages:</span>
-                    <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-xs font-semibold glass-btn hover:bg-slate-800" id="lbl-sin">
-                        <input type="checkbox" id="chk-sinhala" checked class="hidden">
-                        <span>🇱🇰 සිංහල</span>
+            <!-- Header Controls & Language Dropdown Menu (3 Languages ONLY) -->
+            <div class="flex flex-wrap items-center justify-center md:justify-end gap-2.5 w-full md:w-auto">
+                <!-- Dropdown Language Selector -->
+                <div class="flex items-center gap-2 bg-slate-900/90 px-3 py-1.5 rounded-xl border border-slate-800 shadow-inner">
+                    <label for="lang-select-dropdown" class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
+                        <i class="fa-solid fa-language text-indigo-400"></i> Language:
                     </label>
-                    <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-xs font-semibold glass-btn hover:bg-slate-800" id="lbl-eng">
-                        <input type="checkbox" id="chk-english" checked class="hidden">
-                        <span>🇬🇧 English</span>
-                    </label>
-                    <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-xs font-semibold glass-btn hover:bg-slate-800" id="lbl-kor">
-                        <input type="checkbox" id="chk-korean" checked class="hidden">
-                        <span>🇰🇷 한국어</span>
-                    </label>
+                    <select id="lang-select-dropdown" onchange="onLanguageDropdownChange(this.value)" class="bg-slate-950 text-slate-100 border border-slate-700/80 rounded-lg px-2.5 py-1 text-xs font-semibold outline-none focus:border-indigo-500 cursor-pointer">
+                        <option value="sin" selected>🇱🇰 Sinhala (Default)</option>
+                        <option value="eng">🇬🇧 English</option>
+                        <option value="kor">🇰🇷 한국어 (Korean)</option>
+                    </select>
                 </div>
+
+                <!-- Official Site Button (Desktop) -->
+                <a href="https://thathsaralabs.github.io/vl/" target="_blank" rel="noopener noreferrer" class="hidden md:flex items-center gap-1.5 px-3.5 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white rounded-xl text-xs font-bold shadow-md shadow-indigo-600/20 active:scale-95 transition-all">
+                    <i class="fa-solid fa-house-laptop"></i> Official Site
+                </a>
             </div>
         </div>
     </header>
 
-    <main class="flex-grow w-full max-w-4xl mx-auto px-4 py-8 z-10 flex flex-col justify-center items-center">
+    <!-- MAIN CONTAINER (Full Wide Screen on Laptop/PC max-w-7xl) -->
+    <main class="flex-grow w-full max-w-7xl mx-auto px-4 py-4 md:py-6 z-10 flex flex-col justify-center items-center mobile-bottom-padding">
         
-        <!-- WELCOME LANDING SCREEN -->
-        <div id="welcome-panel" class="w-full max-w-4xl glass-panel rounded-3xl shadow-2xl p-6 md:p-8 flex flex-col items-center gap-8 animate-fade-in-up">
+        <!-- WELCOME LANDING PANEL (Full Wide Screen) -->
+        <div id="welcome-panel" class="w-full glass-panel rounded-3xl shadow-2xl p-5 md:p-8 flex flex-col items-center gap-6 md:gap-8 animate-fade-in-up">
             
-            <!-- Logo Section & Cover Header -->
-            <div class="w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl border border-slate-800/80 bg-slate-900/50 relative group">
-                <img src="./FB%20Cover.png" alt="Vector Labs AI Logo" class="w-full h-auto object-cover transform hover:scale-[1.01] transition-transform duration-500">
-                <div class="absolute inset-0 bg-gradient-to-t from-slate-950/70 via-transparent to-transparent"></div>
-            </div>
-            
-            <!-- Hero Heading Block -->
-            <div class="text-center max-w-2xl">
-                <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-wide bg-gradient-to-r from-blue-400 via-indigo-200 to-purple-400 bg-clip-text text-transparent">සාදරයෙන් පිළිගනිමු</h1>
-                <h2 class="text-xl md:text-2xl font-bold text-slate-300 mt-2">Welcome | 환영합니다</h2>
-                <div class="mt-3 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-indigo-950/40 border border-indigo-900/60 text-xs font-bold text-indigo-300 tracking-widest uppercase">
-                    Version 2.0 • 2026
+            <!-- Hero Cover Banner -->
+            <div class="w-full rounded-2xl overflow-hidden shadow-2xl border border-slate-800/80 bg-slate-900/60 relative group">
+                <img src="./FB%20Cover.png" alt="Vector Labs AI Driving License Portal" class="w-full h-44 sm:h-64 md:h-80 lg:h-96 object-cover transform group-hover:scale-[1.01] transition-transform duration-700">
+                <div class="absolute inset-0 bg-gradient-to-t from-slate-950 via-slate-950/30 to-transparent"></div>
+                <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 z-10">
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-900/80 backdrop-blur-md border border-slate-700/80 text-[11px] sm:text-xs font-bold text-slate-200">
+                        <i class="fa-solid fa-shield-halved text-indigo-400"></i> Official 2026 Question Bank
+                    </span>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-indigo-950/80 backdrop-blur-md border border-indigo-500/50 text-[11px] sm:text-xs font-bold text-indigo-300 animate-badge-glow">
+                        <i class="fa-solid fa-bolt text-yellow-400"></i> Free Practice
+                    </span>
                 </div>
-                <h3 class="text-base md:text-lg font-semibold text-indigo-400 mt-4 leading-relaxed">
-                    දකුණු කොරියානු රියදුරු බලපත්ර විභාගයට සාර්ථකව සූදානම් වන්න
-                </h3>
-                <p class="text-slate-400 text-xs md:text-sm leading-relaxed mt-3 max-w-xl mx-auto">
-                    දකුණු කොරියාවේ <strong class="text-slate-200 font-bold">Vector Labs AI</strong> ආයතනය විසින් සංවර්ධනය කරන ලද මෙම අධ්‍යාපනික වෙබ් අඩවිය, ඔබට දකුණු කොරියානු රියදුරු බලපත්‍ර විභාගය සඳහා පහසුවෙන් සහ ක්‍රමානුකූලව පුහුණු වීමට අවශ්‍ය <span class="text-blue-400 font-medium">digital learning resources</span> සපයයි.
-                </p>
-                <div class="h-px w-32 bg-gradient-to-r from-transparent via-slate-800 to-transparent mx-auto mt-6"></div>
-                <p class="text-slate-400 text-xs md:text-sm font-semibold uppercase tracking-wider mt-4">ඔබට පහත ප්‍රධාන සේවාවන් හතර භාවිත කළ හැක:</p>
             </div>
-
-            <!-- Redesigned Grid of Four Services -->
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full mt-2">
+            
+            <!-- Multilingual Hero Header (Dynamic i18n text) -->
+            <div class="text-center max-w-3xl px-2">
+                <h1 class="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-extrabold text-white tracking-tight leading-tight">
+                    <span id="home-hero-title" class="bg-gradient-to-r from-blue-400 via-indigo-200 to-purple-400 bg-clip-text text-transparent">සාදරයෙන් පිළිගනිමු</span>
+                </h1>
                 
-                <!-- Service 1: Digital Practice Platform -->
-                <div class="service-card rounded-2xl p-5 md:p-6 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-blue-600/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-xl shadow-lg shadow-blue-500/5 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-square-poll-vertical"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-base text-white tracking-wide">1. Digital Practice Platform</h4>
-                                <span class="text-[11px] text-slate-400 font-medium tracking-wide uppercase">Practice Model Questions Online</span>
-                            </div>
-                        </div>
-                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-                            Digital platform එකට සෘජුවම පිවිස, ආදර්ශ ප්‍රශ්න සඳහා පිළිතුරු ලබා දෙමින් ඔබගේ දැනුම පරීක්ෂා කරන්න.
-                        </p>
-                    </div>
-                    <button onclick="startQuiz()" class="w-full mt-5 px-4 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs md:text-sm tracking-wide shadow-lg shadow-blue-600/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                        <span>Start Practising Now</span> <i class="fa-solid fa-circle-play text-sm"></i>
-                    </button>
-                </div>
+                <p id="home-hero-subtitle" class="text-slate-300 text-xs sm:text-sm md:text-base leading-relaxed mt-3 max-w-2xl mx-auto font-normal">
+                    දකුණු කොරියානු රියදුරු බලපත්‍ර විභාගය සඳහා <strong class="text-indigo-300">Vector Labs AI</strong> ආයතනය විසින් සකස් කරන ලද ඩිජිටල් අධ්‍යාපනික පද්ධතිය.
+                </p>
 
-                <!-- Service 2: Model Questions and Answers -->
-                <div class="service-card rounded-2xl p-5 md:p-6 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-emerald-600/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl shadow-lg shadow-emerald-500/5 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-file-pdf"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-base text-white tracking-wide">2. Model Questions & Answers</h4>
-                                <span class="text-[11px] text-slate-400 font-medium tracking-wide uppercase">Download Question Papers</span>
-                            </div>
-                        </div>
-                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-                            විභාගයට අදාළ ආදර්ශ ප්‍රශ්න පත්‍ර සහ පිළිතුරු පත්‍ර PDF ආකාරයෙන් බාගත කරගෙන ඔබට පහසු වේලාවක අධ්‍යයනය කරන්න.
-                        </p>
+                <!-- Feature Highlights Badges Bar (3 Badges) -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mt-5 max-w-2xl mx-auto">
+                    <div class="glass-card p-3 rounded-xl border border-slate-800 text-center">
+                        <div id="home-b1-val" class="text-indigo-400 font-extrabold text-lg sm:text-xl">100 Qs</div>
+                        <div id="home-b1-lbl" class="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Real Exam Bank</div>
                     </div>
-                    <a href="https://sites.google.com/view/indunilkorea/dl" target="_blank" class="w-full mt-5 px-4 py-3 rounded-xl bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 font-bold text-xs md:text-sm tracking-wide shadow-md hover:border-slate-700 transition-all flex items-center justify-center gap-2">
-                        <span>Download Questions and Answers</span> <i class="fa-solid fa-cloud-arrow-down text-sm"></i>
-                    </a>
-                </div>
-
-                <!-- Service 3: Full Video Course -->
-                <div class="service-card rounded-2xl p-5 md:p-6 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-purple-600/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl shadow-lg shadow-purple-500/5 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-chalkboard-user"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-base text-white tracking-wide">3. Full Video Course</h4>
-                                <span class="text-[11px] text-slate-400 font-medium tracking-wide uppercase">Learn Step by Step</span>
-                            </div>
-                        </div>
-                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-                            විභාගයේ වැදගත් පාඩම්, මාර්ග නීති, මාර්ග සංඥා සහ ආදර්ශ ප්‍රශ්න පැහැදිලිව විස්තර කරන සම්පූර්ණ වීඩියෝ පාඨමාලාව සමඟ පියවරෙන් පියවර ඉගෙන ගන්න.
-                        </p>
+                    <div class="glass-card p-3 rounded-xl border border-slate-800 text-center">
+                        <div id="home-b2-val" class="text-emerald-400 font-extrabold text-lg sm:text-xl">3 Langs</div>
+                        <div id="home-b2-lbl" class="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">🇱🇰 🇬🇧 🇰🇷 Included</div>
                     </div>
-                    <a href="https://sites.google.com/view/indunilkorea/course?authuser=0" target="_blank" class="w-full mt-5 px-4 py-3 rounded-xl bg-slate-900/60 hover:bg-slate-800 text-slate-300 border border-slate-800 font-bold text-xs md:text-sm tracking-wide shadow-md hover:border-slate-700 transition-all flex items-center justify-center gap-2">
-                        <span>Access the Full Video Course</span> <i class="fa-solid fa-square-arrow-up-right text-sm"></i>
-                    </a>
-                </div>
-
-                <!-- Service 4: AI Exam Practice Assistant -->
-                <div class="service-card rounded-2xl p-5 md:p-6 flex flex-col justify-between group">
-                    <div>
-                        <div class="flex items-center gap-3.5 mb-4">
-                            <div class="w-12 h-12 rounded-xl bg-pink-600/10 border border-pink-500/20 text-pink-400 flex items-center justify-center text-xl shadow-lg shadow-pink-500/5 group-hover:scale-110 transition-transform">
-                                <i class="fa-solid fa-wand-magic-sparkles"></i>
-                            </div>
-                            <div>
-                                <h4 class="font-bold text-base text-white tracking-wide">4. AI Exam Practice Assistant</h4>
-                                <span class="text-[11px] text-slate-400 font-medium tracking-wide uppercase">Practise with Generative AI</span>
-                            </div>
-                        </div>
-                        <p class="text-xs md:text-sm text-slate-300 leading-relaxed">
-                            ඔබගේ ප්‍රශ්නවලට පිළිතුරු ලබාගැනීමට, විභාගයට අදාළ කරුණු පැහැදිලි කරගැනීමට සහ personalised practice experience එකක් ලබාගැනීමට අපගේ Generative AI Model එක භාවිත කරන්න.
-                        </p>
+                    <div class="glass-card p-3 rounded-xl border border-slate-800 text-center">
+                        <div id="home-b3-val" class="text-pink-400 font-extrabold text-lg sm:text-xl">AI Assistant</div>
+                        <div id="home-b3-lbl" class="text-[10px] sm:text-xs text-slate-400 uppercase font-semibold">Rules Tutor</div>
                     </div>
-                    <button onclick="openAIPanel()" class="w-full mt-5 px-4 py-3 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 hover:from-pink-500 hover:to-indigo-500 text-white font-bold text-xs md:text-sm tracking-wide shadow-lg shadow-purple-600/10 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
-                        <span>Coming Soon / විස්තර බලන්න</span> <i class="fa-solid fa-arrow-right text-sm"></i>
-                    </button>
                 </div>
             </div>
 
-            <!-- Stay Connected Section -->
-            <div class="w-full bg-slate-900/35 border border-slate-800/80 rounded-2xl p-6 mt-2">
-                <div class="text-center md:text-left mb-5">
-                    <h4 class="font-bold text-lg text-white tracking-wide flex items-center justify-center md:justify-start gap-2">
-                        <i class="fa-solid fa-share-nodes text-indigo-400"></i> Stay Connected
+            <!-- Grid of Four Key Services (4 Columns on Wide Laptop/PC screens lg:grid-cols-4) -->
+            <div class="w-full">
+                <h3 id="home-services-header" class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3 px-1">අපගේ ප්‍රධාන සේවාවන් 4 • Four Core Platform Services</h3>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 w-full">
+                    
+                    <!-- Service 1: Digital Practice Platform -->
+                    <div class="service-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-blue-600/10 border border-blue-500/30 text-blue-400 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-square-poll-vertical"></i>
+                                </div>
+                                <div>
+                                    <h4 id="home-s1-title" class="font-bold text-base text-white">1. Practice Platform</h4>
+                                    <span id="home-s1-sub" class="text-[11px] text-slate-400 uppercase font-semibold">Online Tests</span>
+                                </div>
+                            </div>
+                            <p id="home-s1-desc" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                                Digital platform එකට සෘජුවම පිවිස, ආදර්ශ ප්‍රශ්න සඳහා පිළිතුරු ලබා දෙමින් ඔබගේ දැනුම පරීක්ෂා කරන්න.
+                            </p>
+                        </div>
+                        <button onclick="launchExamWithMode('full')" class="w-full mt-4 px-4 py-2.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs md:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <span id="home-s1-btn">Start Practising Now</span> <i class="fa-solid fa-circle-play text-sm"></i>
+                        </button>
+                    </div>
+
+                    <!-- Service 2: Question Papers PDF -->
+                    <div class="service-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-600/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-file-pdf"></i>
+                                </div>
+                                <div>
+                                    <h4 id="home-s2-title" class="font-bold text-base text-white">2. Model Qs (PDF)</h4>
+                                    <span id="home-s2-sub" class="text-[11px] text-slate-400 uppercase font-semibold">Download Papers</span>
+                                </div>
+                            </div>
+                            <p id="home-s2-desc" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                                විභාගයට අදාළ ආදර්ශ ප්‍රශ්න පත්‍ර සහ පිළිතුරු පත්‍ර PDF ආකාරයෙන් බාගත කරගෙන අධ්‍යයනය කරන්න.
+                            </p>
+                        </div>
+                        <a href="https://sites.google.com/view/indunilkorea/dl" target="_blank" rel="noopener noreferrer" class="w-full mt-4 px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-xs md:text-sm shadow-md shadow-emerald-600/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <span id="home-s2-btn">Download PDFs</span> <i class="fa-solid fa-cloud-arrow-down text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service 3: Video Course -->
+                    <div class="service-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-purple-600/10 border border-purple-500/30 text-purple-400 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-chalkboard-user"></i>
+                                </div>
+                                <div>
+                                    <h4 id="home-s3-title" class="font-bold text-base text-white">3. Video Course</h4>
+                                    <span id="home-s3-sub" class="text-[11px] text-slate-400 uppercase font-semibold">Step-by-Step</span>
+                                </div>
+                            </div>
+                            <p id="home-s3-desc" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                                මාර්ග නීති, සංඥා සහ විභාග ප්‍රශ්න විස්තර කරන සම්පූර්ණ වීඩියෝ පාඨමාලාව නරඹන්න.
+                            </p>
+                        </div>
+                        <a href="https://sites.google.com/view/indunilkorea/course?authuser=0" target="_blank" rel="noopener noreferrer" class="w-full mt-4 px-4 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white font-bold text-xs md:text-sm shadow-md shadow-purple-600/20 active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <span id="home-s3-btn">Access Course</span> <i class="fa-solid fa-square-arrow-up-right text-sm"></i>
+                        </a>
+                    </div>
+
+                    <!-- Service 4: AI Exam Assistant -->
+                    <div class="service-card rounded-2xl p-5 flex flex-col justify-between group">
+                        <div>
+                            <div class="flex items-center gap-3 mb-3">
+                                <div class="w-11 h-11 rounded-xl bg-pink-600/10 border border-pink-500/30 text-pink-400 flex items-center justify-center text-xl shadow-lg group-hover:scale-110 transition-transform">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                </div>
+                                <div>
+                                    <h4 id="home-s4-title" class="font-bold text-base text-white">4. AI Assistant</h4>
+                                    <span id="home-s4-sub" class="text-[11px] text-slate-400 uppercase font-semibold">Rules Tutor</span>
+                                </div>
+                            </div>
+                            <p id="home-s4-desc" class="text-xs md:text-sm text-slate-300 leading-relaxed">
+                                මාර්ග නීති සම්බන්ධ ප්‍රශ්නවලට ක්ෂණිකව පිළිතුරු ලබාගැනීමට AI සහායකයා භාවිත කරන්න.
+                            </p>
+                        </div>
+                        <button onclick="openAIPanel()" class="w-full mt-4 px-4 py-2.5 rounded-xl bg-gradient-to-r from-pink-600 via-purple-600 to-indigo-600 hover:from-pink-500 hover:to-indigo-500 text-white font-bold text-xs md:text-sm shadow-md active:scale-95 transition-all flex items-center justify-center gap-2">
+                            <span id="home-s4-btn">Try AI Tutor</span> <i class="fa-solid fa-comments text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Social Media & Stay Connected Section -->
+            <div class="w-full bg-slate-900/40 border border-slate-800 rounded-2xl p-5">
+                <div class="text-center sm:text-left mb-4">
+                    <h4 id="home-connect-title" class="font-bold text-base text-white flex items-center justify-center sm:justify-start gap-2">
+                        <i class="fa-solid fa-share-nodes text-indigo-400"></i> Stay Connected with Vector Labs AI
                     </h4>
-                    <p class="text-xs text-slate-400 mt-1">
-                        නව ප්‍රශ්න පත්‍ර, වීඩියෝ පාඩම්, AI පහසුකම් සහ අනෙකුත් යාවත්කාලීන තොරතුරු ලබාගැනීමට අපගේ නිල සමාජ මාධ්‍ය පිටු Follow කරන්න.
+                    <p id="home-connect-desc" class="text-xs text-slate-400 mt-1">
+                        නව යාවත්කාලීන සහ වැඩිදුර තොරතුරු සඳහා අපගේ නිල සමාජ මාධ්‍ය පිටු සමඟ සම්බන්ධ වන්න.
                     </p>
                 </div>
                 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                    <!-- Facebook Page Link -->
-                    <a href="https://www.facebook.com/vectorlabsai1" target="_blank" class="flex items-center justify-center gap-2.5 p-3 rounded-xl bg-[#1877F2]/10 border border-[#1877F2]/30 hover:bg-[#1877F2]/20 text-[#1877F2] font-semibold text-xs md:text-sm transition-all hover:scale-[1.01]">
-                        <i class="fa-brands fa-facebook text-lg"></i> Facebook Page
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <a href="https://www.facebook.com/vectorlabsai1" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#1877F2]/10 border border-[#1877F2]/30 hover:bg-[#1877F2]/20 text-[#1877F2] font-bold text-xs transition-all">
+                        <i class="fa-brands fa-facebook text-base"></i> Facebook Page
                     </a>
-                    <!-- LinkedIn Link -->
-                    <a href="https://www.linkedin.com/company/vector-labs-ai1/" target="_blank" class="flex items-center justify-center gap-2.5 p-3 rounded-xl bg-[#0A66C2]/10 border border-[#0A66C2]/30 hover:bg-[#0A66C2]/20 text-[#0A66C2] font-semibold text-xs md:text-sm transition-all hover:scale-[1.01]">
-                        <i class="fa-brands fa-linkedin text-lg"></i> LinkedIn Profile
+                    <a href="https://www.linkedin.com/company/vector-labs-ai1/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-[#0A66C2]/10 border border-[#0A66C2]/30 hover:bg-[#0A66C2]/20 text-[#0A66C2] font-bold text-xs transition-all">
+                        <i class="fa-brands fa-linkedin text-base"></i> LinkedIn Profile
                     </a>
-                    <!-- Company Webpage -->
-                    <a href="https://thathsaralabs.github.io/vl/" target="_blank" class="flex items-center justify-center gap-2.5 p-3 rounded-xl bg-indigo-600/10 border border-indigo-500/30 hover:bg-indigo-600/20 text-indigo-400 font-semibold text-xs md:text-sm transition-all hover:scale-[1.01]">
-                        <i class="fa-solid fa-globe text-lg"></i> Visit Vector Labs AI
+                    <a href="https://thathsaralabs.github.io/vl/" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-indigo-600/10 border border-indigo-500/30 hover:bg-indigo-600/20 text-indigo-400 font-bold text-xs transition-all">
+                        <i class="fa-solid fa-globe text-base"></i> Vector Labs AI
                     </a>
                 </div>
             </div>
 
-            <!-- Promotional Footer Accent -->
-            <div class="text-center mt-2 pb-2">
-                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-950/40 border border-indigo-900/60 text-xs font-bold text-indigo-300 tracking-widest uppercase animate-badge-glow">
-                    Learn. Practise. Pass.
+            <!-- Footer Badge -->
+            <div class="text-center pt-2">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-indigo-950/60 border border-indigo-800/60 text-xs font-bold text-indigo-300 tracking-wider uppercase animate-badge-glow">
+                    Learn • Practise • Pass
                 </div>
-                <p class="text-xs text-slate-400 mt-2 font-medium">
-                    ඔබගේ දකුණු කොරියානු රියදුරු බලපත්ර විභාගය සඳහා විශ්වාසයෙන් සූදානම් වන්න.
-                </p>
             </div>
         </div>
 
-        <!-- INTERACTIVE AI PREVIEW PANEL (Hidden by default) -->
-        <div id="ai-panel" class="hidden w-full max-w-3xl glass-panel rounded-3xl shadow-2xl p-6 md:p-8 flex flex-col items-center gap-6">
-            <!-- Back Navigation -->
-            <div class="w-full flex justify-start">
-                <button onclick="closeAIPanel()" class="px-4 py-2 bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors">
-                    <i class="fa-solid fa-arrow-left"></i> ආපසු හැරෙන්න | Back
-                </button>
-            </div>
-
-            <!-- Graphic & Title -->
-            <div class="relative w-28 h-28 flex items-center justify-center mt-2 animate-float">
-                <div class="absolute inset-0 rounded-full bg-purple-600/10 animate-ping"></div>
-                <div class="absolute w-20 h-20 rounded-full bg-indigo-500/20 animate-pulse"></div>
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center shadow-lg shadow-purple-500/30 relative z-10">
-                    <i class="fa-solid fa-robot text-2xl text-white"></i>
-                </div>
-            </div>
-
-            <div class="text-center max-w-xl">
-                <h2 class="text-2xl font-extrabold text-white bg-gradient-to-r from-pink-400 via-purple-200 to-indigo-400 bg-clip-text text-transparent">AI Exam Practice Assistant</h2>
-                <h3 class="text-xs text-slate-400 font-semibold tracking-wider uppercase mt-1">කෘතිම බුද්ධි විභාග සහායකයා</h3>
-                
-                <div class="my-5 p-4 rounded-xl bg-purple-950/20 border border-purple-900/40 text-sm md:text-base leading-relaxed text-slate-200">
-                    මෙම AI පහසුකම දැනට පුහුණු කරමින් සහ වැඩිදියුණු කරමින් පවතින අතර, ඉදිරියේදී පරිශීලකයන් සඳහා ලබා දීමට නියමිතය.
-                </div>
-
-                <div class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-pink-950/40 border border-pink-500/50 text-xs md:text-sm font-extrabold text-pink-400 uppercase tracking-widest animate-badge-glow">
-                    <span class="w-2 h-2 rounded-full bg-pink-500 inline-block animate-ping mr-1"></span> Coming Soon
-                </div>
-            </div>
-
-            <!-- Interface Mockup Preview -->
-            <div class="w-full max-w-xl bg-slate-950/80 rounded-2xl border border-slate-900 p-4 font-mono text-xs text-left shadow-inner flex flex-col gap-3 min-h-[190px] mt-2 relative">
-                <div class="flex items-center justify-between border-b border-slate-900 pb-2 text-[10px] text-slate-500 font-sans">
-                    <span class="flex items-center gap-1.5">
-                        <span class="w-2 h-2 rounded-full bg-emerald-500 inline-block animate-pulse"></span>
-                        AI Engine Pre-training...
-                    </span>
-                    <span>Model: VectorLabs-QuizAssistant-v1</span>
-                </div>
-                <div id="ai-chat-preview-log" class="flex flex-col gap-3 flex-grow font-sans text-xs md:text-sm leading-relaxed overflow-y-auto">
-                    <!-- Typing simulated content goes here -->
-                </div>
-            </div>
-            
-            <p class="text-[11px] text-slate-500 text-center italic mt-1 font-sans">
-                * Our AI assistant is being custom-trained on the Korean Road Traffic Act to answer driving-related questions in Sinhala.
-            </p>
-        </div>
-
-        <!-- QUIZ CONTENT CONTAINER (Hidden by default) -->
+        <!-- QUIZ CONTAINER (Full Wide Screen) -->
         <div id="quiz-container" class="hidden w-full flex flex-col justify-center">
             
-            <!-- Quiz Header Control Bar -->
-            <div class="w-full flex justify-between items-center mb-4 gap-4">
-                <button onclick="goHome()" class="px-4 py-2.5 bg-slate-900/80 hover:bg-slate-800 text-slate-300 border border-slate-800/80 rounded-xl text-xs font-bold flex items-center gap-2 transition-all hover:scale-[1.01]">
-                    <i class="fa-solid fa-arrow-left"></i> Home (මුල් පිටුවට)
-                </button>
-                <div class="text-[10px] md:text-xs text-slate-500 font-semibold tracking-wide uppercase">Vector Labs AI Practice Platform</div>
+            <!-- Quiz Control & Header Bar -->
+            <div class="w-full glass-panel rounded-2xl p-3 md:p-4 mb-4 flex flex-wrap justify-between items-center gap-2 shadow-lg">
+                <div class="flex items-center gap-2">
+                    <button onclick="goHome()" class="px-3 py-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-house"></i> Home
+                    </button>
+                    <button onclick="toggleMatrixModal()" class="px-3 py-2 bg-indigo-950/60 hover:bg-indigo-900/80 text-indigo-300 border border-indigo-800/80 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all">
+                        <i class="fa-solid fa-grip"></i> Matrix (<span id="matrix-answered-count">0</span>/100)
+                    </button>
+                </div>
+
+                <!-- Timer & Mode Status -->
+                <div class="flex items-center gap-3">
+                    <button id="btn-bookmark-toggle" onclick="toggleBookmarkCurrent()" class="px-3 py-2 bg-slate-900/90 hover:bg-slate-800 text-slate-400 border border-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all" title="Bookmark Question">
+                        <i class="fa-regular fa-star" id="bookmark-icon"></i> <span class="hidden sm:inline">Bookmark</span>
+                    </button>
+                </div>
             </div>
             
             <!-- Score & Progress HUD -->
-            <div id="quiz-hud" class="w-full flex flex-col gap-3 md:flex-row md:justify-between md:items-center mb-4 text-sm font-semibold">
-                <div class="flex flex-wrap items-center gap-3">
-                    <span class="text-slate-400"><i class="fa-solid fa-circle-question mr-1.5"></i>Question <span id="hud-qnum" class="text-white">1</span>/100</span>
-                    <div class="w-32 md:w-48 bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-800">
-                        <div id="hud-progress-bar" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full transition-all duration-300" style="width: 1%;"></div>
+            <div id="quiz-hud" class="w-full glass-panel rounded-2xl p-4 mb-4 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-sm font-semibold">
+                <div class="flex flex-wrap items-center gap-3 w-full sm:w-auto">
+                    <span class="text-slate-300 text-xs sm:text-sm font-bold flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-question text-indigo-400"></i> Question <span id="hud-qnum" class="text-white text-base">1</span>/<span id="hud-qtotal">100</span>
+                    </span>
+                    
+                    <div class="w-36 sm:w-64 bg-slate-950 h-2.5 rounded-full overflow-hidden border border-slate-800 flex-grow sm:flex-grow-0">
+                        <div id="hud-progress-bar" class="bg-gradient-to-r from-blue-500 via-indigo-500 to-purple-600 h-full rounded-full transition-all duration-300" style="width: 1%;"></div>
                     </div>
-                    <div class="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900/70 px-3 py-2">
-                        <label for="question-jump" class="text-[11px] uppercase tracking-wide text-slate-400">Jump to</label>
-                        <select id="question-jump" class="bg-slate-950 border border-slate-800 text-slate-100 rounded-lg px-2 py-1 text-sm outline-none focus:border-indigo-500">
+
+                    <!-- Jump Dropdown Selector -->
+                    <div class="flex items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-950 px-2 py-1">
+                        <label for="question-jump" class="text-[10px] uppercase font-bold text-slate-400">Jump:</label>
+                        <select id="question-jump" class="bg-transparent text-slate-200 text-xs font-bold outline-none cursor-pointer">
                         </select>
                     </div>
                 </div>
-                <div class="flex gap-3 text-xs md:text-sm">
-                    <span class="bg-emerald-950/60 border border-emerald-900/80 text-emerald-400 px-3 py-1 rounded-lg flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-check text-emerald-500"></i> Correct: <span id="hud-correct" class="font-bold text-white">0</span>
+
+                <div class="flex gap-2 text-xs w-full sm:w-auto justify-between sm:justify-end">
+                    <span class="bg-emerald-950/60 border border-emerald-900/80 text-emerald-400 px-3 py-1.5 rounded-xl flex items-center gap-1 font-bold">
+                        <i class="fa-solid fa-circle-check text-emerald-500"></i> Correct: <span id="hud-correct">0</span>
                     </span>
-                    <span class="bg-rose-950/60 border border-rose-900/80 text-rose-400 px-3 py-1 rounded-lg flex items-center gap-1.5">
-                        <i class="fa-solid fa-circle-xmark text-rose-500"></i> Incorrect: <span id="hud-incorrect" class="font-bold text-white">0</span>
+                    <span class="bg-rose-950/60 border border-rose-900/80 text-rose-400 px-3 py-1.5 rounded-xl flex items-center gap-1 font-bold">
+                        <i class="fa-solid fa-circle-xmark text-rose-500"></i> Incorrect: <span id="hud-incorrect">0</span>
                     </span>
                 </div>
             </div>
 
-            <!-- ACTIVE QUESTION PANEL -->
-            <div id="question-panel" class="w-full glass-panel rounded-2xl shadow-2xl p-5 md:p-8 flex flex-col gap-6 transition-all duration-300">
+            <!-- ACTIVE QUESTION PANEL (Wide Screen Layout) -->
+            <div id="question-panel" class="w-full glass-panel rounded-3xl shadow-2xl p-4 sm:p-6 md:p-8 flex flex-col gap-6 transition-all duration-300">
                 
-                <!-- Multilingual Question Stems -->
-                <div id="stems-container" class="flex flex-col gap-4">
+                <!-- Multilingual Question Stems Container -->
+                <div id="stems-container" class="grid grid-cols-1 gap-3">
                     <!-- Sinhala Stem -->
-                    <div class="lang-sin bg-slate-900/40 p-4 rounded-xl border border-slate-800/40">
-                        <span class="text-xs font-bold text-blue-400 tracking-wider uppercase flex items-center gap-1 mb-1.5">
+                    <div class="lang-sin bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 shadow-inner flex flex-col justify-start">
+                        <span class="text-[11px] font-extrabold text-blue-400 uppercase flex items-center gap-1.5 mb-1.5">
                             <span>🇱🇰 සිංහල</span>
                         </span>
-                        <p id="stem-sinhala" class="text-base md:text-lg leading-relaxed text-slate-100 font-medium"></p>
+                        <p id="stem-sinhala" class="text-base sm:text-lg leading-relaxed text-slate-100 font-medium"></p>
                     </div>
                     <!-- English Stem -->
-                    <div class="lang-eng bg-slate-900/40 p-4 rounded-xl border border-slate-800/40">
-                        <span class="text-xs font-bold text-indigo-400 tracking-wider uppercase flex items-center gap-1 mb-1.5">
+                    <div class="lang-eng bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 shadow-inner flex flex-col justify-start">
+                        <span class="text-[11px] font-extrabold text-indigo-400 uppercase flex items-center gap-1.5 mb-1.5">
                             <span>🇬🇧 English</span>
                         </span>
-                        <p id="stem-english" class="text-base md:text-lg leading-relaxed text-slate-100 font-medium"></p>
+                        <p id="stem-english" class="text-base sm:text-lg leading-relaxed text-slate-100 font-medium"></p>
                     </div>
                     <!-- Korean Stem -->
-                    <div class="lang-kor bg-slate-900/40 p-4 rounded-xl border border-slate-800/40">
-                        <span class="text-xs font-bold text-purple-400 tracking-wider uppercase flex items-center gap-1 mb-1.5">
+                    <div class="lang-kor bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 shadow-inner flex flex-col justify-start">
+                        <span class="text-[11px] font-extrabold text-purple-400 uppercase flex items-center gap-1.5 mb-1.5">
                             <span>🇰🇷 한국어</span>
                         </span>
-                        <p id="stem-korean" class="text-base md:text-lg leading-relaxed text-slate-100 font-medium"></p>
+                        <p id="stem-korean" class="text-base sm:text-lg leading-relaxed text-slate-100 font-medium"></p>
                     </div>
                 </div>
 
-                <!-- Choices Grid -->
-                <div id="choices-container" class="flex flex-col gap-3">
-                    <!-- Option A -->
-                    <button onclick="selectOption(0)" id="btn-opt-0" class="w-full text-left p-4 rounded-xl glass-btn text-sm md:text-base flex items-start gap-3 relative overflow-hidden group">
-                        <div class="opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">A</div>
-                        <div class="flex-grow flex flex-col gap-2">
-                            <div class="lang-sin text-slate-200"><span class="text-slate-400 font-medium mr-1">🇱🇰</span> <span id="opt-0-sin"></span></div>
-                            <div class="lang-eng text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇬🇧</span> <span id="opt-0-eng"></span></div>
-                            <div class="lang-kor text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇰🇷</span> <span id="opt-0-kor"></span></div>
+                <!-- Choices Grid (2 Columns on Desktop/Laptop for 2x2 Layout, 1 Column on Mobile) -->
+                <div id="choices-container" class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <!-- Option A (Index 0) -->
+                    <button onclick="selectOption(0)" id="btn-opt-0" class="w-full text-left p-4 rounded-2xl glass-btn text-sm sm:text-base flex items-start gap-3 relative overflow-hidden group">
+                        <div class="opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">A</div>
+                        <div class="flex-grow flex flex-col gap-1.5">
+                            <div class="lang-sin text-slate-100"><span class="text-slate-400 text-xs font-semibold mr-1">🇱🇰</span> <span id="opt-0-sin"></span></div>
+                            <div class="lang-eng text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇬🇧</span> <span id="opt-0-eng"></span></div>
+                            <div class="lang-kor text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇰🇷</span> <span id="opt-0-kor"></span></div>
                         </div>
-                        <div class="feedback-icon hidden items-center justify-center w-6 h-6 rounded-full"></div>
+                        <div class="feedback-icon hidden items-center justify-center w-7 h-7 rounded-xl"></div>
                     </button>
-                    <!-- Option B -->
-                    <button onclick="selectOption(1)" id="btn-opt-1" class="w-full text-left p-4 rounded-xl glass-btn text-sm md:text-base flex items-start gap-3 relative overflow-hidden group">
-                        <div class="opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">B</div>
-                        <div class="flex-grow flex flex-col gap-2">
-                            <div class="lang-sin text-slate-200"><span class="text-slate-400 font-medium mr-1">🇱🇰</span> <span id="opt-1-sin"></span></div>
-                            <div class="lang-eng text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇬🇧</span> <span id="opt-1-eng"></span></div>
-                            <div class="lang-kor text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇰🇷</span> <span id="opt-1-kor"></span></div>
+                    <!-- Option B (Index 1) -->
+                    <button onclick="selectOption(1)" id="btn-opt-1" class="w-full text-left p-4 rounded-2xl glass-btn text-sm sm:text-base flex items-start gap-3 relative overflow-hidden group">
+                        <div class="opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">B</div>
+                        <div class="flex-grow flex flex-col gap-1.5">
+                            <div class="lang-sin text-slate-100"><span class="text-slate-400 text-xs font-semibold mr-1">🇱🇰</span> <span id="opt-1-sin"></span></div>
+                            <div class="lang-eng text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇬🇧</span> <span id="opt-1-eng"></span></div>
+                            <div class="lang-kor text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇰🇷</span> <span id="opt-1-kor"></span></div>
                         </div>
-                        <div class="feedback-icon hidden items-center justify-center w-6 h-6 rounded-full"></div>
+                        <div class="feedback-icon hidden items-center justify-center w-7 h-7 rounded-xl"></div>
                     </button>
-                    <!-- Option C -->
-                    <button onclick="selectOption(2)" id="btn-opt-2" class="w-full text-left p-4 rounded-xl glass-btn text-sm md:text-base flex items-start gap-3 relative overflow-hidden group">
-                        <div class="opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">C</div>
-                        <div class="flex-grow flex flex-col gap-2">
-                            <div class="lang-sin text-slate-200"><span class="text-slate-400 font-medium mr-1">🇱🇰</span> <span id="opt-2-sin"></span></div>
-                            <div class="lang-eng text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇬🇧</span> <span id="opt-2-eng"></span></div>
-                            <div class="lang-kor text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇰🇷</span> <span id="opt-2-kor"></span></div>
+                    <!-- Option C (Index 2) -->
+                    <button onclick="selectOption(2)" id="btn-opt-2" class="w-full text-left p-4 rounded-2xl glass-btn text-sm sm:text-base flex items-start gap-3 relative overflow-hidden group">
+                        <div class="opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">C</div>
+                        <div class="flex-grow flex flex-col gap-1.5">
+                            <div class="lang-sin text-slate-100"><span class="text-slate-400 text-xs font-semibold mr-1">🇱🇰</span> <span id="opt-2-sin"></span></div>
+                            <div class="lang-eng text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇬🇧</span> <span id="opt-2-eng"></span></div>
+                            <div class="lang-kor text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇰🇷</span> <span id="opt-2-kor"></span></div>
                         </div>
-                        <div class="feedback-icon hidden items-center justify-center w-6 h-6 rounded-full"></div>
+                        <div class="feedback-icon hidden items-center justify-center w-7 h-7 rounded-xl"></div>
                     </button>
-                    <!-- Option D -->
-                    <button onclick="selectOption(3)" id="btn-opt-3" class="w-full text-left p-4 rounded-xl glass-btn text-sm md:text-base flex items-start gap-3 relative overflow-hidden group">
-                        <div class="opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">D</div>
-                        <div class="flex-grow flex flex-col gap-2">
-                            <div class="lang-sin text-slate-200"><span class="text-slate-400 font-medium mr-1">🇱🇰</span> <span id="opt-3-sin"></span></div>
-                            <div class="lang-eng text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇬🇧</span> <span id="opt-3-eng"></span></div>
-                            <div class="lang-kor text-slate-300 border-t border-slate-800/50 pt-1.5"><span class="text-slate-500 font-medium mr-1">🇰🇷</span> <span id="opt-3-kor"></span></div>
+                    <!-- Option D (Index 3) -->
+                    <button onclick="selectOption(3)" id="btn-opt-3" class="w-full text-left p-4 rounded-2xl glass-btn text-sm sm:text-base flex items-start gap-3 relative overflow-hidden group">
+                        <div class="opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500">D</div>
+                        <div class="flex-grow flex flex-col gap-1.5">
+                            <div class="lang-sin text-slate-100"><span class="text-slate-400 text-xs font-semibold mr-1">🇱🇰</span> <span id="opt-3-sin"></span></div>
+                            <div class="lang-eng text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇬🇧</span> <span id="opt-3-eng"></span></div>
+                            <div class="lang-kor text-slate-300 border-t border-slate-800/60 pt-1 text-xs sm:text-sm"><span class="text-slate-500 text-xs font-semibold mr-1">🇰🇷</span> <span id="opt-3-kor"></span></div>
                         </div>
-                        <div class="feedback-icon hidden items-center justify-center w-6 h-6 rounded-full"></div>
+                        <div class="feedback-icon hidden items-center justify-center w-7 h-7 rounded-xl"></div>
                     </button>
                 </div>
 
-                <!-- Buttons Panel -->
-                <div class="flex justify-between items-center gap-4 mt-2">
+                <!-- Explanation / Learning Note Box (Shown after checking) -->
+                <div id="explanation-box" class="hidden p-4 rounded-2xl bg-indigo-950/40 border border-indigo-800/60 text-xs sm:text-sm text-slate-200">
+                    <div class="font-bold text-indigo-300 flex items-center gap-1.5 mb-1">
+                        <i class="fa-solid fa-lightbulb text-yellow-400"></i> Explanation / නිවැරදි විස්තරය:
+                    </div>
+                    <p id="explanation-text" class="leading-relaxed text-slate-300"></p>
+                </div>
+
+                <!-- Desktop Controls Bar -->
+                <div class="hidden sm:flex justify-between items-center gap-4 mt-2">
                     <button id="btn-prev" onclick="prevQuestion()" disabled class="px-5 py-3 rounded-xl border border-slate-800 bg-slate-900/60 font-semibold text-sm hover:bg-slate-800 text-slate-300 disabled:opacity-30 disabled:pointer-events-none flex items-center gap-2 transition-all">
                         <i class="fa-solid fa-arrow-left"></i> Previous
                     </button>
 
                     <div class="flex gap-3">
-                        <button id="btn-check" onclick="checkAnswer()" disabled class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm disabled:opacity-40 disabled:pointer-events-none shadow-lg shadow-indigo-600/20 flex items-center gap-2 active:scale-[0.98] transition-all">
-                            <i class="fa-solid fa-circle-question"></i> Check Answer
+                        <button id="btn-check" onclick="checkAnswer()" disabled class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm disabled:opacity-40 disabled:pointer-events-none shadow-lg shadow-indigo-600/20 flex items-center gap-2 active:scale-95 transition-all">
+                            <i class="fa-solid fa-circle-check"></i> Check Answer
                         </button>
-                        <button id="btn-next" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center gap-2 active:scale-[0.98] transition-all">
+                        <button id="btn-next" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-bold text-sm shadow-lg shadow-emerald-600/20 flex items-center gap-2 active:scale-95 transition-all">
                             Next <i class="fa-solid fa-arrow-right"></i>
                         </button>
                     </div>
                 </div>
             </div>
 
+            <!-- MOBILE STICKY BOTTOM TOOLBAR (Always reachable on mobile) -->
+            <div class="sm:hidden fixed bottom-0 left-0 right-0 z-40 bg-slate-950/95 backdrop-blur-xl border-t border-slate-800 p-3 flex justify-between items-center gap-2 shadow-2xl">
+                <button id="mobile-btn-prev" onclick="prevQuestion()" disabled class="flex-1 py-3 px-3 rounded-xl border border-slate-800 bg-slate-900 text-xs font-bold text-slate-300 disabled:opacity-30 flex items-center justify-center gap-1.5">
+                    <i class="fa-solid fa-arrow-left"></i> Prev
+                </button>
+                
+                <button id="mobile-btn-check" onclick="checkAnswer()" disabled class="flex-1 py-3 px-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-bold disabled:opacity-40 flex items-center justify-center gap-1.5 shadow-lg">
+                    <i class="fa-solid fa-check-circle"></i> Check
+                </button>
+
+                <button id="mobile-btn-next" onclick="nextQuestion()" class="flex-1 py-3 px-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 text-white text-xs font-bold flex items-center justify-center gap-1.5 shadow-lg">
+                    Next <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
             <!-- QUIZ COMPLETE PANEL -->
-            <div id="complete-panel" class="w-full glass-panel rounded-2xl shadow-2xl p-6 md:p-10 flex flex-col items-center text-center gap-6 hidden transition-all duration-300">
-                <div class="w-20 h-20 bg-gradient-to-tr from-emerald-500 to-teal-500 rounded-full flex items-center justify-center shadow-lg shadow-emerald-500/30 mb-2">
+            <div id="complete-panel" class="w-full glass-panel rounded-3xl shadow-2xl p-6 sm:p-8 md:p-10 flex flex-col items-center text-center gap-6 hidden transition-all duration-300">
+                <div class="w-20 h-20 bg-gradient-to-tr from-emerald-500 to-teal-500 rounded-full flex items-center justify-center shadow-xl shadow-emerald-500/30 mb-1 animate-bounce">
                     <i class="fa-solid fa-trophy text-4xl text-white"></i>
                 </div>
                 
                 <div>
-                    <h2 class="text-2xl md:text-3xl font-extrabold text-white">Congratulations!</h2>
-                    <p class="text-sm text-slate-400 mt-1">You have completed the 100 questions mock exam.</p>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-white">Exam Completed!</h2>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">ඔබගේ විභාග පුහුණු ප්‍රසාද ලකුණු පහතින් දැක්වේ.</p>
                 </div>
                 
                 <!-- Result Stats Card -->
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-4 w-full max-w-xl my-4">
-                    <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-800/80">
-                        <span class="text-xs text-slate-500 font-bold uppercase tracking-wider block">Total Questions</span>
-                        <span class="text-2xl font-extrabold text-white mt-1">100</span>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 w-full max-w-3xl my-2">
+                    <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800">
+                        <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Total Exam Qs</span>
+                        <span id="final-total-qs" class="text-2xl font-extrabold text-white mt-1">100</span>
                     </div>
-                    <div class="bg-emerald-950/40 p-4 rounded-xl border border-emerald-900/60">
-                        <span class="text-xs text-emerald-500 font-bold uppercase tracking-wider block">Correct</span>
+                    <div class="bg-emerald-950/60 p-4 rounded-2xl border border-emerald-900/80">
+                        <span class="text-[10px] text-emerald-400 font-bold uppercase tracking-wider block">Correct</span>
                         <span id="final-correct" class="text-2xl font-extrabold text-emerald-400 mt-1">0</span>
                     </div>
-                    <div class="bg-rose-950/40 p-4 rounded-xl border border-rose-900/60">
-                        <span class="text-xs text-rose-500 font-bold uppercase tracking-wider block">Incorrect</span>
+                    <div class="bg-rose-950/60 p-4 rounded-2xl border border-rose-900/80">
+                        <span class="text-[10px] text-rose-400 font-bold uppercase tracking-wider block">Incorrect</span>
                         <span id="final-incorrect" class="text-2xl font-extrabold text-rose-400 mt-1">0</span>
                     </div>
-                    <div class="bg-indigo-950/40 p-4 rounded-xl border border-indigo-900/60">
-                        <span class="text-xs text-indigo-500 font-bold uppercase tracking-wider block">Score Rate</span>
-                        <span id="final-rate" class="text-2xl font-extrabold text-indigo-400 mt-1">0%</span>
+                    <div class="bg-indigo-950/60 p-4 rounded-2xl border border-indigo-900/80">
+                        <span class="text-[10px] text-indigo-400 font-bold uppercase tracking-wider block">Score Rate</span>
+                        <span id="final-rate" class="text-2xl font-extrabold text-indigo-300 mt-1">0%</span>
                     </div>
                 </div>
 
-                <div id="status-badge" class="px-6 py-2 rounded-full font-bold text-base tracking-wider shadow-md">
-                    PASS (60% or higher)
-                </div>
-
-                <div class="flex flex-col sm:flex-row gap-3 mt-4">
-                    <button onclick="restartQuiz()" class="px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-sm shadow-xl shadow-indigo-600/30 flex items-center justify-center gap-2 active:scale-95 transition-all w-full sm:w-auto">
-                        <i class="fa-solid fa-arrows-rotate"></i> Restart Mock Exam
+                <!-- Final Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 mt-4 w-full max-w-lg">
+                    <button onclick="restartQuiz()" class="px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all w-full sm:w-auto">
+                        <i class="fa-solid fa-arrows-rotate"></i> Restart Exam
                     </button>
-                    <button onclick="goHome()" class="px-8 py-3.5 rounded-xl border border-slate-800 bg-slate-900/60 font-bold text-sm hover:bg-slate-800 text-slate-300 flex items-center justify-center gap-2 active:scale-95 transition-all w-full sm:w-auto">
-                        <i class="fa-solid fa-house"></i> Back to Home
+                    <button id="btn-review-missed" onclick="reviewMissedQuestions()" class="px-6 py-3 rounded-xl bg-rose-950/80 hover:bg-rose-900 text-rose-200 border border-rose-800 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 active:scale-95 transition-all w-full sm:w-auto">
+                        <i class="fa-solid fa-eye"></i> Review Missed Qs
+                    </button>
+                    <button onclick="goHome()" class="px-6 py-3 rounded-xl border border-slate-800 bg-slate-900/80 font-bold text-xs sm:text-sm hover:bg-slate-800 text-slate-300 flex items-center justify-center gap-2 active:scale-95 transition-all w-full sm:w-auto">
+                        <i class="fa-solid fa-house"></i> Home
                     </button>
                 </div>
             </div>
 
-            <!-- Advertisement Banner -->
-            <div id="ad-banner" class="mt-6 w-full max-w-xl mx-auto rounded-3xl overflow-hidden border border-slate-800 bg-slate-950/95 shadow-2xl shadow-indigo-600/10">
+            <!-- Ad Banner -->
+            <div id="ad-banner" class="mt-6 w-full max-w-3xl mx-auto rounded-2xl overflow-hidden border border-slate-800 bg-slate-950/95 shadow-xl">
                 <a href="https://sites.google.com/view/thathsara/ai-course" target="_blank" rel="noreferrer noopener" class="block group">
-                    <img src="Ad.png" alt="Advertisement" class="w-full max-h-48 mx-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.01]" />
-                    <div class="px-4 py-3 bg-slate-950/90 text-center text-xs text-slate-300 uppercase tracking-wider font-semibold border-t border-slate-800">Click to Learn More - AI Course</div>
+                    <img src="Ad.png" alt="Vector Labs AI Course" class="w-full max-h-48 mx-auto h-auto object-contain transition-transform duration-300 group-hover:scale-[1.01]" />
+                    <div class="px-4 py-2 bg-slate-950 text-center text-xs text-slate-400 font-semibold border-t border-slate-800 flex items-center justify-center gap-2">
+                        <span>Learn AI with Vector Labs</span> <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                    </div>
                 </a>
             </div>
         </div>
 
+        <!-- INTERACTIVE QUESTION MATRIX MODAL -->
+        <div id="matrix-modal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4">
+            <div class="glass-panel w-full max-w-4xl rounded-3xl p-5 md:p-6 flex flex-col gap-4 max-h-[85vh] shadow-2xl border border-slate-800">
+                <div class="flex justify-between items-center border-b border-slate-800 pb-3">
+                    <h3 class="font-extrabold text-base text-white flex items-center gap-2">
+                        <i class="fa-solid fa-grip text-indigo-400"></i> Question Navigator Matrix (Q1 - Q100)
+                    </h3>
+                    <button onclick="toggleMatrixModal()" class="text-slate-400 hover:text-white p-1 text-lg">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Matrix Filter Legend -->
+                <div class="flex flex-wrap gap-3 text-xs font-semibold px-1">
+                    <span class="flex items-center gap-1.5 text-emerald-400"><span class="w-3 h-3 rounded-full bg-emerald-500"></span> Correct</span>
+                    <span class="flex items-center gap-1.5 text-rose-400"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Incorrect</span>
+                    <span class="flex items-center gap-1.5 text-amber-400"><span class="w-3 h-3 rounded-full bg-amber-500"></span> Bookmarked</span>
+                    <span class="flex items-center gap-1.5 text-slate-400"><span class="w-3 h-3 rounded-full bg-slate-800 border border-slate-700"></span> Unattempted</span>
+                </div>
+
+                <!-- Matrix Grid Container -->
+                <div id="matrix-grid" class="grid grid-cols-5 sm:grid-cols-10 lg:grid-cols-20 gap-2 overflow-y-auto pr-1 py-2 max-h-[55vh]">
+                    <!-- Injected dynamically via JS -->
+                </div>
+
+                <div class="pt-2 border-t border-slate-800 flex justify-end">
+                    <button onclick="toggleMatrixModal()" class="px-4 py-2 bg-indigo-600 text-white font-bold text-xs rounded-xl hover:bg-indigo-500 transition-all">
+                        Close Navigator
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI PRACTICE ASSISTANT PANEL (Professional Under Active Development Display) -->
+        <div id="ai-panel" class="hidden w-full max-w-4xl glass-panel rounded-3xl shadow-2xl p-6 md:p-10 flex flex-col items-center text-center gap-6">
+            <!-- Back Navigation Header -->
+            <div class="w-full flex justify-between items-center border-b border-slate-800/80 pb-4">
+                <button onclick="closeAIPanel()" class="px-3.5 py-2 bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-colors">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </button>
+                <span class="text-xs text-indigo-400 font-bold uppercase tracking-wider flex items-center gap-1.5 px-3 py-1 bg-indigo-950/60 border border-indigo-800/60 rounded-full">
+                    <span class="w-2 h-2 rounded-full bg-indigo-400 animate-pulse"></span> Vector Labs AI Module
+                </span>
+            </div>
+
+            <!-- Graphic & Header -->
+            <div class="text-center max-w-2xl py-2 flex flex-col items-center">
+                <div class="relative w-24 h-24 mx-auto flex items-center justify-center mb-4 animate-float">
+                    <div class="absolute inset-0 rounded-full bg-purple-600/20 animate-ping"></div>
+                    <div class="w-20 h-20 rounded-3xl bg-gradient-to-tr from-pink-500 via-purple-600 to-indigo-600 flex items-center justify-center shadow-xl shadow-purple-500/30 relative z-10">
+                        <i class="fa-solid fa-wand-magic-sparkles text-4xl text-white"></i>
+                    </div>
+                </div>
+
+                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-purple-950/80 border border-purple-500/50 text-purple-300 font-bold text-xs mb-3">
+                    <i class="fa-solid fa-code-branch"></i> Feature Under Active Development
+                </div>
+
+                <h2 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white bg-gradient-to-r from-pink-400 via-purple-200 to-indigo-400 bg-clip-text text-transparent">Vector Labs AI Practice Assistant</h2>
+                <h3 class="text-xs sm:text-sm font-bold text-slate-400 tracking-wider uppercase mt-1">කෘතිම බුද්ධි විභාග සහායකයා • System Status</h3>
+                
+                <!-- Notice Box -->
+                <div class="w-full max-w-xl bg-slate-900/90 border border-slate-800 rounded-2xl p-5 mt-5 text-left text-xs sm:text-sm text-slate-300 space-y-3.5 shadow-inner">
+                    <div class="flex items-start gap-3">
+                        <span class="text-lg">🇱🇰</span>
+                        <div class="leading-relaxed">
+                            <strong class="text-indigo-300 block mb-0.5">සිංහල (Sinhala):</strong>
+                            Vector Labs AI කෘතිම බුද්ධි විභාග සහායක පද්ධතියේ සංවර්ධන කටයුතු මේ දිනවල ක්‍රියාත්මක වේ. වඩාත් නිවැරදි මාර්ග නීති උපදෙස් සහ සජීවී ප්‍රශ්න විසඳීමේ පහසුකම ඉදිරි යාවත්කාලීන කිරීම හරහා ඔබට පිරිනැමීමට නියමිතයි.
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-800/80 pt-3 flex items-start gap-3">
+                        <span class="text-lg">🇬🇧</span>
+                        <div class="leading-relaxed">
+                            <strong class="text-indigo-300 block mb-0.5">English:</strong>
+                            The Vector Labs AI Practice Assistant is currently under active development. We are refining our AI models to provide real-time rule tutoring and accurate exam walkthroughs. This feature will be launched in an upcoming platform update.
+                        </div>
+                    </div>
+                    <div class="border-t border-slate-800/80 pt-3 flex items-start gap-3">
+                        <span class="text-lg">🇰🇷</span>
+                        <div class="leading-relaxed">
+                            <strong class="text-indigo-300 block mb-0.5">한국어 (Korean):</strong>
+                            Vector Labs AI 시험 실습 도우미는 현재 활발히 개발 중입니다. 더욱 정확하고 효율적인 실시간 교통 법규 해설 서비스를 위해 향후 플랫폼 업데이트에서 선보일 예정입니다.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Action Button -->
+            <button onclick="closeAIPanel()" class="px-7 py-3 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-bold text-xs sm:text-sm shadow-lg flex items-center justify-center gap-2 active:scale-95 transition-all">
+                <i class="fa-solid fa-house"></i> Return to Home Page
+            </button>
+        </div>
+
     </main>
 
-    <!-- FOOTER -->
-    <footer class="w-full max-w-6xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-900 mt-auto z-10">
-        <p>&copy; 2026 Vector Labs AI. All Rights Reserved. Version 2.0 • Special Multilingual Exam Practice Platform.</p>
-        <p class="mt-1 flex justify-center gap-4">
-            <a href="https://thathsaralabs.github.io/vl/" target="_blank" class="hover:text-slate-300 transition-colors"><i class="fa-solid fa-globe"></i> Official Site</a>
-            <a href="https://www.facebook.com/vectorlabsai1" target="_blank" class="hover:text-slate-300 transition-colors"><i class="fa-brands fa-facebook"></i> Facebook</a>
-            <a href="https://www.linkedin.com/company/vector-labs-ai1/" target="_blank" class="hover:text-slate-300 transition-colors"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
+    <!-- FOOTER (Full Wide Screen) -->
+    <footer class="w-full max-w-7xl mx-auto px-4 py-6 text-center text-xs text-slate-500 border-t border-slate-900/80 mt-auto z-10">
+        <p>&copy; 2026 Vector Labs AI. All Rights Reserved. Version 2.1 • Multilingual Driving License Exam Platform.</p>
+        <p class="mt-1 flex justify-center gap-4 text-[11px]">
+            <a href="https://thathsaralabs.github.io/vl/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors"><i class="fa-solid fa-globe"></i> Official Webpage</a>
+            <a href="https://www.facebook.com/vectorlabsai1" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors"><i class="fa-brands fa-facebook"></i> Facebook</a>
+            <a href="https://www.linkedin.com/company/vector-labs-ai1/" target="_blank" rel="noopener noreferrer" class="hover:text-slate-300 transition-colors"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
         </p>
-        <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900/60 border border-slate-800/60 text-xs shadow-md">
+        <div class="mt-3 inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-slate-900/60 border border-slate-800/80 text-[11px] shadow-sm">
             <span class="text-slate-400">Digital Platform Developer:</span>
-            <a href="https://sites.google.com/view/thathsara" target="_blank" class="text-indigo-400 hover:text-indigo-300 font-bold tracking-wide transition-all flex items-center gap-1">
-                Thathsara Nanayakkara <i class="fa-solid fa-square-arrow-up-right text-[10px] text-indigo-400"></i>
+            <a href="https://sites.google.com/view/thathsara" target="_blank" rel="noopener noreferrer" class="text-indigo-400 hover:text-indigo-300 font-bold tracking-wide transition-all flex items-center gap-1">
+                Thathsara Nanayakkara <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
             </a>
         </div>
     </footer>
@@ -593,75 +742,177 @@
     <!-- INJECT QUESTIONS DATA AND QUIZ INTERACTIVE LOGIC -->
     <script src="questions.js"></script>
     <script>
+        // Full Home Page i18n Translation Dictionary
+        const homeTranslations = {
+            sin: {
+                heroTitle: "සාදරයෙන් පිළිගනිමු",
+                heroSubtitle: "දකුණු කොරියානු රියදුරු බලපත්‍ර විභාගය සඳහා Vector Labs AI ආයතනය විසින් සකස් කරන ලද ඩිජිටල් අධ්‍යාපනික පද්ධතිය.",
+                b1Val: "100 Qs", b1Lbl: "ආදර්ශ ප්‍රශ්න පත්‍ර",
+                b2Val: "භාෂා 3ක්", b2Lbl: "සිංහල • English • 한국어",
+                b3Val: "AI සහායකයා", b3Lbl: "මාර්ග නීති උපදේශක",
+                servicesHeader: "අපගේ ප්‍රධාන සේවාවන් 4 • Four Core Platform Services",
+                s1Title: "1. Practice Platform", s1Sub: "Online Tests", s1Desc: "Digital platform එකට සෘජුවම පිවිස, ආදර්ශ ප්‍රශ්න සඳහා පිළිතුරු ලබා දෙමින් ඔබගේ දැනුම පරීක්ෂා කරන්න.", s1Btn: "Start Practising Now",
+                s2Title: "2. Model Qs (PDF)", s2Sub: "Download Papers", s2Desc: "විභාගයට අදාළ ආදර්ශ ප්‍රශ්න පත්‍ර සහ පිළිතුරු පත්‍ර PDF ආකාරයෙන් බාගත කරගෙන අධ්‍යයනය කරන්න.", s2Btn: "Download PDFs",
+                s3Title: "3. Video Course", s3Sub: "Step-by-Step", s3Desc: "මාර්ග නීති, සංඥා සහ විභාග ප්‍රශ්න විස්තර කරන සම්පූර්ණ වීඩියෝ පාඨමාලාව නරඹන්න.", s3Btn: "Access Video Course",
+                s4Title: "4. AI Assistant", s4Sub: "Rules Tutor", s4Desc: "මාර්ග නීති සම්බන්ධ ප්‍රශ්නවලට ක්ෂණිකව පිළිතුරු ලබාගැනීමට AI සහායකයා භාවිත කරන්න.", s4Btn: "Try AI Tutor",
+                connectTitle: "Stay Connected with Vector Labs AI",
+                connectDesc: "නව යාවත්කාලීන සහ වැඩිදුර තොරතුරු සඳහා අපගේ නිල සමාජ මාධ්‍ය පිටු සමඟ සම්බන්ධ වන්න."
+            },
+            eng: {
+                heroTitle: "Welcome to Vector Labs AI",
+                heroSubtitle: "Official digital education & practice platform for the South Korean Driving License Exam developed by Vector Labs AI.",
+                b1Val: "100 Qs", b1Lbl: "Real Exam Bank",
+                b2Val: "3 Languages", b2Lbl: "Multilingual Support",
+                b3Val: "AI Assistant", b3Lbl: "Rules Tutor",
+                servicesHeader: "Four Core Platform Services",
+                s1Title: "1. Digital Practice Platform", s1Sub: "Online Mock Exam", s1Desc: "Access the digital practice platform directly to test your knowledge by solving mock exam questions online.", s1Btn: "Start Practising Now",
+                s2Title: "2. Model Questions (PDF)", s2Sub: "Download Question Papers", s2Desc: "Download official mock question papers and answer sheets in PDF format to study at your convenience.", s2Btn: "Download PDF Papers",
+                s3Title: "3. Full Video Course", s3Sub: "Step-by-Step Lessons", s3Desc: "Learn step-by-step with full video lessons covering road rules, traffic signs, and exam problem walkthroughs.", s3Btn: "Access Video Course",
+                s4Title: "4. AI Practice Assistant", s4Sub: "Rules Tutor", s4Desc: "Interact with our Generative AI assistant to clarify traffic rules, get instant explanations, and personalize practice.", s4Btn: "Try AI Tutor",
+                connectTitle: "Stay Connected with Vector Labs AI",
+                connectDesc: "Follow our official social media pages for new question updates, video lessons, and AI feature announcements."
+            },
+            kor: {
+                heroTitle: "환영합니다",
+                heroSubtitle: "Vector Labs AI에서 개발한 대한민국 운전면허 시험 대비 디지털 학습 및 실습 플랫폼입니다.",
+                b1Val: "100 문제", b1Lbl: "실제 시험 문제 은행",
+                b2Val: "3개 언어", b2Lbl: "다국어 지원",
+                b3Val: "AI 어시스턴트", b3Lbl: "교통 법규 튜터",
+                servicesHeader: "4가지 핵심 플랫폼 서비스",
+                s1Title: "1. 디지털 실습 플랫폼", s1Sub: "온라인 모의고사", s1Desc: "디지털 실습 플랫폼에 직접 접속하여 모의고사 문제를 풀고 지식을 테스트하세요.", s1Btn: "지금 실습 시작하기",
+                s2Title: "2. 모의고사 문제집 (PDF)", s2Sub: "문제지 다운로드", s2Desc: "공식 모의고사 문제지와 답안지를 PDF 형식으로 다운로드하여 편하게 공부하세요.", s2Btn: "PDF 다운로드",
+                s3Title: "3. 전체 비디오 강좌", s3Sub: "단계별 학습", s3Desc: "도로 교통 법규, 표지판 및 시험 문제해설을 담은 전체 비디오 강좌를 통해 단계별로 학습하세요.", s3Btn: "비디오 강좌 보기",
+                s4Title: "4. AI 시험 실습 도우미", s4Sub: "인터랙티브 튜터", s4Desc: "생성형 AI 어시스턴트와 대화하여 교통 법규를 설명받고 개인 맞춤형 실습을 진행하세요.", s4Btn: "AI 튜터 체험하기",
+                connectTitle: "Vector Labs AI와 함께하세요",
+                connectDesc: "새로운 문제 업데이트, 비디오 강좌 및 AI 기능 소식을 받으려면 공식 소셜 미디어 페이지를 팔로우하세요."
+            }
+        };
+
         // Quiz State Machine
         let currentIndex = 0;
         let selectedOption = null;
         let checked = false;
         
-        // Track stats
         let scoreCorrect = 0;
         let scoreIncorrect = 0;
-        
-        // Track selected option per question: index -> { selectedOptionIndex, checkedState, isCorrect }
-        const userProgress = new Array(questions.length).fill(null);
+        let quizMode = 'full';
+        let activeIndices = [];
 
-        // Language Filters selectors
+        // Track user progress per question: index -> { selected, checked, isCorrect, bookmarked }
+        const userProgress = [];
+
+        // Language Filters elements
         const chkSinhala = document.getElementById('chk-sinhala');
         const chkEnglish = document.getElementById('chk-english');
         const chkKorean = document.getElementById('chk-korean');
 
-        const labelSin = document.getElementById('lbl-sin');
-        const labelEng = document.getElementById('lbl-eng');
-        const labelKor = document.getElementById('lbl-kor');
+        // Initialize state on DOM ready
+        window.addEventListener('DOMContentLoaded', () => {
+            initUserProgressArray();
+            loadSavedPreferences();
+            setupKeyboardShortcuts();
+        });
 
-        // Transition from welcome screen to quiz
-        function startQuiz() {
-            const welcome = document.getElementById('welcome-panel');
-            const quiz = document.getElementById('quiz-container');
-            const filterPanel = document.getElementById('lang-filter-panel');
-            
-            // Fade out welcome
-            welcome.classList.add('opacity-0', 'scale-95');
-            welcome.style.transition = 'all 0.4s ease';
-            
-            setTimeout(() => {
-                welcome.classList.add('hidden');
-                quiz.classList.remove('hidden');
-                filterPanel.classList.remove('hidden');
-                
-                // Fade in quiz container
-                quiz.classList.add('opacity-0', 'scale-95');
-                requestAnimationFrame(() => {
-                    quiz.style.transition = 'all 0.4s ease';
-                    quiz.classList.remove('opacity-0', 'scale-95');
-                    quiz.classList.add('opacity-100', 'scale-100');
+        function initUserProgressArray() {
+            userProgress.length = 0;
+            const total = typeof questions !== 'undefined' ? questions.length : 100;
+            for (let i = 0; i < total; i++) {
+                userProgress.push({
+                    selected: null,
+                    checked: false,
+                    isCorrect: false,
+                    bookmarked: false
                 });
-            }, 400);
+            }
         }
 
-        // Transition back to welcome screen from quiz
-        function goHome() {
-            const welcome = document.getElementById('welcome-panel');
-            const quiz = document.getElementById('quiz-container');
-            const filterPanel = document.getElementById('lang-filter-panel');
-            
-            // Transition quiz out
-            quiz.classList.add('opacity-0', 'scale-95');
-            quiz.style.transition = 'all 0.3s ease';
-            filterPanel.classList.add('hidden');
-            
-            setTimeout(() => {
-                quiz.classList.add('hidden');
-                welcome.classList.remove('hidden');
-                
-                // Transition welcome panel back in
-                welcome.classList.add('opacity-0', 'scale-95');
-                requestAnimationFrame(() => {
-                    welcome.style.transition = 'all 0.4s ease';
-                    welcome.classList.remove('opacity-0', 'scale-95');
-                    welcome.classList.add('opacity-100', 'scale-100');
-                });
-            }, 300);
+        // Save & Restore Preferences
+        function loadSavedPreferences() {
+            try {
+                const savedMode = localStorage.getItem('vl_lang_mode');
+                const dropdown = document.getElementById('lang-select-dropdown');
+                if (savedMode && dropdown) {
+                    dropdown.value = savedMode;
+                    onLanguageDropdownChange(savedMode);
+                } else {
+                    // Default to Sinhala
+                    if (dropdown) dropdown.value = 'sin';
+                    onLanguageDropdownChange('sin');
+                }
+            } catch (e) {
+                onLanguageDropdownChange('sin');
+            }
+        }
+
+        function savePreferences() {
+            try {
+                const dropdown = document.getElementById('lang-select-dropdown');
+                if (dropdown) {
+                    localStorage.setItem('vl_lang_mode', dropdown.value);
+                }
+            } catch (e) {}
+        }
+
+        // Handle Dropdown Change & Full Page i18n Translation
+        function onLanguageDropdownChange(val) {
+            if (val === 'sin') {
+                chkSinhala.checked = true;
+                chkEnglish.checked = false;
+                chkKorean.checked = false;
+            } else if (val === 'eng') {
+                chkSinhala.checked = false;
+                chkEnglish.checked = true;
+                chkKorean.checked = false;
+            } else if (val === 'kor') {
+                chkSinhala.checked = false;
+                chkEnglish.checked = false;
+                chkKorean.checked = true;
+            }
+
+            // Translate Home Page UI elements
+            applyHomePageTranslation(val);
+            updateLanguageFilters();
+        }
+
+        function applyHomePageTranslation(langKey) {
+            const t = homeTranslations[langKey] || homeTranslations.sin;
+
+            document.getElementById('home-hero-title').innerText = t.heroTitle;
+            document.getElementById('home-hero-subtitle').innerText = t.heroSubtitle;
+
+            document.getElementById('home-b1-val').innerText = t.b1Val;
+            document.getElementById('home-b1-lbl').innerText = t.b1Lbl;
+
+            document.getElementById('home-b2-val').innerText = t.b2Val;
+            document.getElementById('home-b2-lbl').innerText = t.b2Lbl;
+
+            document.getElementById('home-b3-val').innerText = t.b3Val;
+            document.getElementById('home-b3-lbl').innerText = t.b3Lbl;
+
+            document.getElementById('home-services-header').innerText = t.servicesHeader;
+
+            document.getElementById('home-s1-title').innerText = t.s1Title;
+            document.getElementById('home-s1-sub').innerText = t.s1Sub;
+            document.getElementById('home-s1-desc').innerText = t.s1Desc;
+            document.getElementById('home-s1-btn').innerText = t.s1Btn;
+
+            document.getElementById('home-s2-title').innerText = t.s2Title;
+            document.getElementById('home-s2-sub').innerText = t.s2Sub;
+            document.getElementById('home-s2-desc').innerText = t.s2Desc;
+            document.getElementById('home-s2-btn').innerText = t.s2Btn;
+
+            document.getElementById('home-s3-title').innerText = t.s3Title;
+            document.getElementById('home-s3-sub').innerText = t.s3Sub;
+            document.getElementById('home-s3-desc').innerText = t.s3Desc;
+            document.getElementById('home-s3-btn').innerText = t.s3Btn;
+
+            document.getElementById('home-s4-title').innerText = t.s4Title;
+            document.getElementById('home-s4-sub').innerText = t.s4Sub;
+            document.getElementById('home-s4-desc').innerText = t.s4Desc;
+            document.getElementById('home-s4-btn').innerText = t.s4Btn;
+
+            document.getElementById('home-connect-title').innerHTML = `<i class="fa-solid fa-share-nodes text-indigo-400"></i> ${t.connectTitle}`;
+            document.getElementById('home-connect-desc').innerText = t.connectDesc;
         }
 
         // Apply language visibility settings
@@ -670,68 +921,117 @@
             const showEng = chkEnglish.checked;
             const showKor = chkKorean.checked;
 
+            savePreferences();
+
             document.querySelectorAll('.lang-sin').forEach(el => el.style.display = showSin ? 'block' : 'none');
             document.querySelectorAll('.lang-eng').forEach(el => el.style.display = showEng ? 'block' : 'none');
             document.querySelectorAll('.lang-kor').forEach(el => el.style.display = showKor ? 'block' : 'none');
-
-            labelSin.className = `flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-xs font-semibold ${showSin ? 'bg-blue-600/20 border-blue-500/50 text-blue-400 border' : 'glass-btn hover:bg-slate-800 text-slate-400'}`;
-            labelEng.className = `flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-xs font-semibold ${showEng ? 'bg-indigo-600/20 border-indigo-500/50 text-indigo-400 border' : 'glass-btn hover:bg-slate-800 text-slate-400'}`;
-            labelKor.className = `flex items-center gap-1.5 px-2.5 py-1 rounded-lg cursor-pointer transition-colors text-xs font-semibold ${showKor ? 'bg-purple-600/20 border-purple-500/50 text-purple-400 border' : 'glass-btn hover:bg-slate-800 text-slate-400'}`;
         }
 
-        [chkSinhala, chkEnglish, chkKorean].forEach(chk => {
-            chk.addEventListener('change', updateLanguageFilters);
-        });
+        // Launch Quiz
+        function launchExamWithMode(mode) {
+            quizMode = mode || 'full';
+            scoreCorrect = 0;
+            scoreIncorrect = 0;
+            initUserProgressArray();
+
+            const totalQs = questions.length;
+            activeIndices = Array.from({ length: totalQs }, (_, i) => i);
+
+            const welcome = document.getElementById('welcome-panel');
+            const quiz = document.getElementById('quiz-container');
+            
+            welcome.classList.add('opacity-0', 'scale-95');
+            welcome.style.transition = 'all 0.3s ease';
+            
+            setTimeout(() => {
+                welcome.classList.add('hidden');
+                quiz.classList.remove('hidden');
+                
+                quiz.classList.add('opacity-0', 'scale-95');
+                requestAnimationFrame(() => {
+                    quiz.style.transition = 'all 0.4s ease';
+                    quiz.classList.remove('opacity-0', 'scale-95');
+                    quiz.classList.add('opacity-100', 'scale-100');
+                });
+                
+                populateQuestionSelector();
+                loadQuestion(0);
+            }, 300);
+        }
+
+        function goHome() {
+            const welcome = document.getElementById('welcome-panel');
+            const quiz = document.getElementById('quiz-container');
+            const aiPanel = document.getElementById('ai-panel');
+            
+            quiz.classList.add('opacity-0', 'scale-95');
+            aiPanel.classList.add('opacity-0', 'scale-95');
+            
+            setTimeout(() => {
+                quiz.classList.add('hidden');
+                aiPanel.classList.add('hidden');
+                welcome.classList.remove('hidden');
+                
+                welcome.classList.add('opacity-0', 'scale-95');
+                requestAnimationFrame(() => {
+                    welcome.style.transition = 'all 0.3s ease';
+                    welcome.classList.remove('opacity-0', 'scale-95');
+                    welcome.classList.add('opacity-100', 'scale-100');
+                });
+            }, 300);
+        }
 
         function populateQuestionSelector() {
             const selector = document.getElementById('question-jump');
             if (!selector) return;
 
             selector.innerHTML = '';
-            for (let i = 1; i <= questions.length; i++) {
+            activeIndices.forEach((qIndex, pos) => {
                 const option = document.createElement('option');
-                option.value = i;
-                option.textContent = `Q${i}`;
+                option.value = pos;
+                option.textContent = `Q${pos + 1}`;
                 selector.appendChild(option);
-            }
+            });
 
-            selector.value = currentIndex + 1;
             selector.onchange = () => {
-                const selectedIndex = Number(selector.value) - 1;
-                if (!Number.isNaN(selectedIndex) && selectedIndex >= 0 && selectedIndex < questions.length) {
-                    loadQuestion(selectedIndex);
+                const targetPos = Number(selector.value);
+                if (!Number.isNaN(targetPos) && targetPos >= 0 && targetPos < activeIndices.length) {
+                    loadQuestion(targetPos);
                 }
             };
         }
 
-        // Initialize quiz
-        window.addEventListener('DOMContentLoaded', () => {
-            loadQuestion(0);
-            updateLanguageFilters();
-            populateQuestionSelector();
-        });
+        function loadQuestion(posIndex) {
+            currentIndex = posIndex;
+            const qRealIndex = activeIndices[posIndex];
+            const q = questions[qRealIndex];
+            const progress = userProgress[qRealIndex];
 
-        function loadQuestion(index) {
-            currentIndex = index;
-            const q = questions[index];
+            selectedOption = progress.selected;
+            checked = progress.checked;
 
-            selectedOption = null;
-            checked = false;
-
-            // Update HUD
-            document.getElementById('hud-qnum').innerText = index + 1;
-            document.getElementById('hud-progress-bar').style.width = `${((index + 1) / questions.length) * 100}%`;
+            // HUD Updates
+            document.getElementById('hud-qnum').innerText = posIndex + 1;
+            document.getElementById('hud-qtotal').innerText = activeIndices.length;
+            document.getElementById('hud-progress-bar').style.width = `${((posIndex + 1) / activeIndices.length) * 100}%`;
             document.getElementById('hud-correct').innerText = scoreCorrect;
             document.getElementById('hud-incorrect').innerText = scoreIncorrect;
-            const jumpSelect = document.getElementById('question-jump');
-            if (jumpSelect) {
-                jumpSelect.value = index + 1;
-            }
+            
+            const selector = document.getElementById('question-jump');
+            if (selector) selector.value = posIndex;
+
+            // Update Bookmark Button Icon
+            updateBookmarkIconState(progress.bookmarked);
 
             // Load Stems
             document.getElementById('stem-sinhala').innerText = q.sinhala.stem;
             document.getElementById('stem-english').innerText = q.english.stem;
             document.getElementById('stem-korean').innerText = q.korean.stem;
+
+            // Hide explanation box initially
+            const expBox = document.getElementById('explanation-box');
+            expBox.classList.add('hidden');
 
             // Load Choices
             for (let i = 0; i < 4; i++) {
@@ -740,51 +1040,54 @@
                 document.getElementById(`opt-${i}-kor`).innerText = q.korean.choices[i];
 
                 const btn = document.getElementById(`btn-opt-${i}`);
-                btn.className = "w-full text-left p-4 rounded-xl glass-btn text-sm md:text-base flex items-start gap-3 relative overflow-hidden group";
+                btn.className = "w-full text-left p-4 rounded-2xl glass-btn text-sm sm:text-base flex items-start gap-3 relative overflow-hidden group";
                 btn.disabled = false;
 
                 const indicator = btn.querySelector('.opt-indicator');
-                indicator.className = "opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500";
+                indicator.className = "opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500";
                 
                 const fIcon = btn.querySelector('.feedback-icon');
-                fIcon.className = "feedback-icon hidden items-center justify-center w-6 h-6 rounded-full";
+                fIcon.className = "feedback-icon hidden items-center justify-center w-7 h-7 rounded-xl";
                 fIcon.innerHTML = "";
             }
 
-            const savedState = userProgress[index];
-            if (savedState !== null) {
-                selectedOption = savedState.selected;
-                checked = true;
+            // Restore selection or checked state
+            if (checked) {
                 applyCheckedStyles(q.answer);
-                document.getElementById('btn-check').classList.add('hidden');
-                document.getElementById('btn-next').classList.remove('hidden');
+                setControlButtonsState({ canCheck: false, canNext: true });
+            } else if (selectedOption !== null) {
+                selectOption(selectedOption);
             } else {
-                document.getElementById('btn-check').classList.remove('hidden');
-                document.getElementById('btn-check').disabled = true;
-                document.getElementById('btn-next').classList.add('hidden');
+                setControlButtonsState({ canCheck: false, canNext: true });
             }
 
-            document.getElementById('btn-prev').disabled = index === 0;
+            // Previous Button Disable State
+            document.getElementById('btn-prev').disabled = posIndex === 0;
+            document.getElementById('mobile-btn-prev').disabled = posIndex === 0;
             
             updateLanguageFilters();
+            updateMatrixAnsweredCount();
         }
 
         function selectOption(optIndex) {
             if (checked) return;
 
             selectedOption = optIndex;
-            document.getElementById('btn-check').disabled = false;
+            const qRealIndex = activeIndices[currentIndex];
+            userProgress[qRealIndex].selected = optIndex;
+
+            setControlButtonsState({ canCheck: true, canNext: true });
 
             for (let i = 0; i < 4; i++) {
                 const btn = document.getElementById(`btn-opt-${i}`);
                 const indicator = btn.querySelector('.opt-indicator');
                 
                 if (i === optIndex) {
-                    btn.className = "w-full text-left p-4 rounded-xl text-sm md:text-base flex items-start gap-3 relative overflow-hidden bg-indigo-950/40 border border-indigo-500 text-indigo-100";
-                    indicator.className = "opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-indigo-400 flex items-center justify-center font-bold text-xs text-indigo-400 bg-indigo-900/50";
+                    btn.className = "w-full text-left p-4 rounded-2xl text-sm sm:text-base flex items-start gap-3 relative overflow-hidden bg-indigo-950/60 border border-indigo-500 text-indigo-100 shadow-md";
+                    indicator.className = "opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-indigo-400 flex items-center justify-center font-bold text-xs text-indigo-300 bg-indigo-900/60";
                 } else {
-                    btn.className = "w-full text-left p-4 rounded-xl glass-btn text-sm md:text-base flex items-start gap-3 relative overflow-hidden group";
-                    indicator.className = "opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500";
+                    btn.className = "w-full text-left p-4 rounded-2xl glass-btn text-sm sm:text-base flex items-start gap-3 relative overflow-hidden group";
+                    indicator.className = "opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-slate-700 flex items-center justify-center font-bold text-xs text-slate-400 bg-slate-900 group-hover:border-slate-500";
                 }
             }
         }
@@ -793,27 +1096,48 @@
             if (selectedOption === null || checked) return;
 
             checked = true;
-            const correctOptionIdx = questions[currentIndex].answer;
+            const qRealIndex = activeIndices[currentIndex];
+            const correctOptionIdx = questions[qRealIndex].answer;
             const isCorrect = selectedOption === correctOptionIdx;
 
-            if (isCorrect) {
-                scoreCorrect++;
-            } else {
-                scoreIncorrect++;
-            }
+            userProgress[qRealIndex].checked = true;
+            userProgress[qRealIndex].isCorrect = isCorrect;
 
-            userProgress[currentIndex] = {
-                selected: selectedOption,
-                isCorrect: isCorrect
-            };
+            recalculateScores();
 
             document.getElementById('hud-correct').innerText = scoreCorrect;
             document.getElementById('hud-incorrect').innerText = scoreIncorrect;
 
             applyCheckedStyles(correctOptionIdx);
+            setControlButtonsState({ canCheck: false, canNext: true });
+            
+            // Show explanation
+            showQuestionExplanation(qRealIndex, correctOptionIdx);
+            updateMatrixAnsweredCount();
+        }
 
-            document.getElementById('btn-check').classList.add('hidden');
-            document.getElementById('btn-next').classList.remove('hidden');
+        function showQuestionExplanation(qRealIndex, correctOptionIdx) {
+            const expBox = document.getElementById('explanation-box');
+            const expText = document.getElementById('explanation-text');
+            const q = questions[qRealIndex];
+            
+            const correctTextSin = q.sinhala.choices[correctOptionIdx];
+            const correctTextEng = q.english.choices[correctOptionIdx];
+            
+            expText.innerHTML = `<strong>නිවැරදි පිළිතුර:</strong> ${correctTextSin} <br><span class="text-slate-400 font-mono text-[11px]">${correctTextEng}</span>`;
+            expBox.classList.remove('hidden');
+        }
+
+        function recalculateScores() {
+            scoreCorrect = 0;
+            scoreIncorrect = 0;
+            activeIndices.forEach(idx => {
+                const prog = userProgress[idx];
+                if (prog.checked) {
+                    if (prog.isCorrect) scoreCorrect++;
+                    else scoreIncorrect++;
+                }
+            });
         }
 
         function applyCheckedStyles(correctOptionIdx) {
@@ -827,22 +1151,38 @@
                 fIcon.classList.add('flex');
 
                 if (i === correctOptionIdx) {
-                    btn.className = "w-full text-left p-4 rounded-xl text-sm md:text-base flex items-start gap-3 relative overflow-hidden bg-emerald-950/40 border border-emerald-500 text-emerald-200";
-                    indicator.className = "opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-emerald-500 flex items-center justify-center font-bold text-xs text-emerald-400 bg-emerald-900/40";
+                    btn.className = "w-full text-left p-4 rounded-2xl text-sm sm:text-base flex items-start gap-3 relative overflow-hidden bg-emerald-950/60 border border-emerald-500 text-emerald-100 shadow-md";
+                    indicator.className = "opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-emerald-400 flex items-center justify-center font-bold text-xs text-emerald-300 bg-emerald-900/60";
                     fIcon.innerHTML = `<i class="fa-solid fa-check text-emerald-400 text-sm"></i>`;
                 } else if (i === selectedOption) {
-                    btn.className = "w-full text-left p-4 rounded-xl text-sm md:text-base flex items-start gap-3 relative overflow-hidden bg-rose-950/40 border border-rose-500/80 text-rose-200";
-                    indicator.className = "opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-rose-500 flex items-center justify-center font-bold text-xs text-rose-400 bg-rose-900/40";
+                    btn.className = "w-full text-left p-4 rounded-2xl text-sm sm:text-base flex items-start gap-3 relative overflow-hidden bg-rose-950/60 border border-rose-500 text-rose-100 shadow-md";
+                    indicator.className = "opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-rose-400 flex items-center justify-center font-bold text-xs text-rose-300 bg-rose-900/60";
                     fIcon.innerHTML = `<i class="fa-solid fa-xmark text-rose-400 text-sm"></i>`;
                 } else {
-                    btn.className = "w-full text-left p-4 rounded-xl text-sm md:text-base flex items-start gap-3 relative overflow-hidden border border-slate-900 bg-slate-900/20 text-slate-500 opacity-40";
-                    indicator.className = "opt-indicator flex-shrink-0 w-6 h-6 rounded-full border border-slate-800 flex items-center justify-center font-bold text-xs text-slate-600 bg-slate-950";
+                    btn.className = "w-full text-left p-4 rounded-2xl text-sm sm:text-base flex items-start gap-3 relative overflow-hidden border border-slate-900 bg-slate-900/30 text-slate-500 opacity-40";
+                    indicator.className = "opt-indicator flex-shrink-0 w-7 h-7 rounded-xl border border-slate-800 flex items-center justify-center font-bold text-xs text-slate-600 bg-slate-950";
                 }
             }
         }
 
+        function setControlButtonsState({ canCheck, canNext }) {
+            const btnCheck = document.getElementById('btn-check');
+            const mobileBtnCheck = document.getElementById('mobile-btn-check');
+            
+            btnCheck.disabled = !canCheck;
+            mobileBtnCheck.disabled = !canCheck;
+            
+            if (!canCheck) {
+                btnCheck.classList.add('opacity-40');
+                mobileBtnCheck.classList.add('opacity-40');
+            } else {
+                btnCheck.classList.remove('opacity-40');
+                mobileBtnCheck.classList.remove('opacity-40');
+            }
+        }
+
         function nextQuestion() {
-            if (currentIndex < questions.length - 1) {
+            if (currentIndex < activeIndices.length - 1) {
                 loadQuestion(currentIndex + 1);
             } else {
                 showCompletionScreen();
@@ -855,158 +1195,212 @@
             }
         }
 
-        function showCompletionScreen() {
-            document.getElementById('question-panel').classList.add('hidden');
-            document.getElementById('quiz-hud').classList.add('hidden');
-            document.getElementById('lang-filter-panel').classList.add('hidden');
-            
-            document.getElementById('complete-panel').classList.remove('hidden');
+        // Bookmark functionality
+        function toggleBookmarkCurrent() {
+            const qRealIndex = activeIndices[currentIndex];
+            userProgress[qRealIndex].bookmarked = !userProgress[qRealIndex].bookmarked;
+            updateBookmarkIconState(userProgress[qRealIndex].bookmarked);
+        }
 
-            document.getElementById('final-correct').innerText = scoreCorrect;
-            document.getElementById('final-incorrect').innerText = scoreIncorrect;
-            
-            const rate = Math.round((scoreCorrect / questions.length) * 100);
-            document.getElementById('final-rate').innerText = `${rate}%`;
-
-            const badge = document.getElementById('status-badge');
-            if (rate >= 60) {
-                badge.className = "px-6 py-2 rounded-full font-bold text-base tracking-wider shadow-md bg-emerald-950 border border-emerald-500 text-emerald-400 shadow-emerald-500/10";
-                badge.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> PASS (Score: ${rate}%)`;
+        function updateBookmarkIconState(isBookmarked) {
+            const btn = document.getElementById('btn-bookmark-toggle');
+            const icon = document.getElementById('bookmark-icon');
+            if (isBookmarked) {
+                btn.className = "px-3 py-2 bg-amber-950/80 text-amber-300 border border-amber-600/80 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all shadow-md";
+                icon.className = "fa-solid fa-star text-amber-400";
             } else {
-                badge.className = "px-6 py-2 rounded-full font-bold text-base tracking-wider shadow-md bg-rose-950 border border-rose-500 text-rose-400 shadow-rose-500/10";
-                badge.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i> FAIL (Required: 60%)`;
+                btn.className = "px-3 py-2 bg-slate-900/90 hover:bg-slate-800 text-slate-400 border border-slate-800 rounded-xl text-xs font-bold flex items-center gap-1.5 transition-all";
+                icon.className = "fa-regular fa-star";
             }
         }
 
-        function restartQuiz() {
-            scoreCorrect = 0;
-            scoreIncorrect = 0;
-            userProgress.fill(null);
+        // Matrix Navigator Modal
+        function toggleMatrixModal() {
+            const modal = document.getElementById('matrix-modal');
+            if (modal.classList.contains('hidden')) {
+                renderMatrixGrid();
+                modal.classList.remove('hidden');
+            } else {
+                modal.classList.add('hidden');
+            }
+        }
 
+        function renderMatrixGrid() {
+            const grid = document.getElementById('matrix-grid');
+            grid.innerHTML = '';
+            
+            activeIndices.forEach((qRealIdx, pos) => {
+                const prog = userProgress[qRealIdx];
+                const btn = document.createElement('button');
+                btn.innerText = pos + 1;
+                btn.onclick = () => {
+                    loadQuestion(pos);
+                    toggleMatrixModal();
+                };
+
+                let colorClasses = "bg-slate-900 text-slate-400 border-slate-800 hover:border-slate-600";
+                if (prog.checked) {
+                    if (prog.isCorrect) colorClasses = "bg-emerald-950/80 text-emerald-300 border-emerald-700 font-bold";
+                    else colorClasses = "bg-rose-950/80 text-rose-300 border-rose-700 font-bold";
+                } else if (prog.bookmarked) {
+                    colorClasses = "bg-amber-950/80 text-amber-300 border-amber-600 font-bold";
+                }
+
+                if (pos === currentIndex) {
+                    colorClasses += " ring-2 ring-indigo-400";
+                }
+
+                btn.className = `p-2.5 rounded-xl border text-xs flex items-center justify-center transition-all ${colorClasses}`;
+                grid.appendChild(btn);
+            });
+        }
+
+        function updateMatrixAnsweredCount() {
+            let answered = 0;
+            activeIndices.forEach(idx => {
+                if (userProgress[idx].checked) answered++;
+            });
+            const countEl = document.getElementById('matrix-answered-count');
+            if (countEl) countEl.innerText = answered;
+        }
+
+        // Show Completion Screen
+        function showCompletionScreen() {
+            document.getElementById('question-panel').classList.add('hidden');
+            document.getElementById('quiz-hud').classList.add('hidden');
+            
+            document.getElementById('complete-panel').classList.remove('hidden');
+
+            recalculateScores();
+
+            const totalQs = activeIndices.length;
+            document.getElementById('final-total-qs').innerText = totalQs;
+            document.getElementById('final-correct').innerText = scoreCorrect;
+            document.getElementById('final-incorrect').innerText = scoreIncorrect;
+            
+            const rate = Math.round((scoreCorrect / totalQs) * 100);
+            document.getElementById('final-rate').innerText = `${rate}%`;
+
+            const reviewBtn = document.getElementById('btn-review-missed');
+            reviewBtn.style.display = scoreIncorrect > 0 ? 'flex' : 'none';
+        }
+
+        function reviewMissedQuestions() {
+            const missedIndices = activeIndices.filter(idx => userProgress[idx].checked && !userProgress[idx].isCorrect);
+            if (missedIndices.length === 0) return;
+
+            activeIndices = missedIndices;
             document.getElementById('complete-panel').classList.add('hidden');
             document.getElementById('question-panel').classList.remove('hidden');
             document.getElementById('quiz-hud').classList.remove('hidden');
-            document.getElementById('lang-filter-panel').classList.remove('hidden');
 
+            populateQuestionSelector();
             loadQuestion(0);
         }
 
-        // AI Assistant Panel controls
-        let aiTypingInterval = null;
+        function restartQuiz() {
+            launchExamWithMode('full');
+            document.getElementById('complete-panel').classList.add('hidden');
+            document.getElementById('question-panel').classList.remove('hidden');
+            document.getElementById('quiz-hud').classList.remove('hidden');
+        }
+
+        // Keyboard Shortcuts Navigation
+        function setupKeyboardShortcuts() {
+            document.addEventListener('keydown', (e) => {
+                const quizContainer = document.getElementById('quiz-container');
+                if (quizContainer.classList.contains('hidden')) return;
+
+                if (e.key === 'ArrowRight') {
+                    nextQuestion();
+                } else if (e.key === 'ArrowLeft') {
+                    prevQuestion();
+                } else if (e.key === '1' || e.key === 'a' || e.key === 'A') {
+                    selectOption(0);
+                } else if (e.key === '2' || e.key === 'b' || e.key === 'B') {
+                    selectOption(1);
+                } else if (e.key === '3' || e.key === 'c' || e.key === 'C') {
+                    selectOption(2);
+                } else if (e.key === '4' || e.key === 'd' || e.key === 'D') {
+                    selectOption(3);
+                } else if (e.key === 'Enter' || e.key === ' ') {
+                    if (!checked && selectedOption !== null) {
+                        checkAnswer();
+                    } else if (checked) {
+                        nextQuestion();
+                    }
+                }
+            });
+        }
+
+        // AI Assistant Controls & Simulation
         function openAIPanel() {
             const welcome = document.getElementById('welcome-panel');
             const aiPanel = document.getElementById('ai-panel');
             const quiz = document.getElementById('quiz-container');
-            const filterPanel = document.getElementById('lang-filter-panel');
             
-            // Make sure other panels are hidden
             quiz.classList.add('hidden');
-            filterPanel.classList.add('hidden');
-
-            // Transition welcome panel out
             welcome.classList.add('opacity-0', 'scale-95');
             welcome.style.transition = 'all 0.3s ease';
             
             setTimeout(() => {
                 welcome.classList.add('hidden');
                 aiPanel.classList.remove('hidden');
-                
-                // Transition AI panel in
                 aiPanel.classList.add('opacity-0', 'scale-95');
                 requestAnimationFrame(() => {
                     aiPanel.style.transition = 'all 0.4s ease';
                     aiPanel.classList.remove('opacity-0', 'scale-95');
                     aiPanel.classList.add('opacity-100', 'scale-100');
                 });
-                
-                startAITypingPreview();
             }, 300);
         }
 
         function closeAIPanel() {
-            const welcome = document.getElementById('welcome-panel');
-            const aiPanel = document.getElementById('ai-panel');
-            
-            // Transition AI panel out
-            aiPanel.classList.add('opacity-0', 'scale-95');
-            aiPanel.style.transition = 'all 0.3s ease';
-            
-            setTimeout(() => {
-                aiPanel.classList.add('hidden');
-                welcome.classList.remove('hidden');
-                
-                // Transition welcome panel back in
-                welcome.classList.add('opacity-0', 'scale-95');
-                requestAnimationFrame(() => {
-                    welcome.style.transition = 'all 0.4s ease';
-                    welcome.classList.remove('opacity-0', 'scale-95');
-                    welcome.classList.add('opacity-100', 'scale-100');
-                });
-                
-                if (aiTypingInterval) {
-                    clearTimeout(aiTypingInterval);
-                    aiTypingInterval = null;
-                }
-            }, 300);
+            goHome();
         }
 
-        function startAITypingPreview() {
-            const chatLog = document.getElementById('ai-chat-preview-log');
-            if (!chatLog) return;
-            chatLog.innerHTML = '';
-            if (aiTypingInterval) clearTimeout(aiTypingInterval);
+        function askAIQuestion(questionText) {
+            document.getElementById('ai-user-input').value = questionText;
+            sendCustomAIQuestion();
+        }
 
-            const conversation = [
-                { role: 'user', text: 'Q: දකුණු කොරියාවේ කහ පැහැති සංඥාව දිස්වන විට කළ යුත්තේ කුමක්ද?' },
-                { role: 'assistant', text: 'AI: රථ වාහන නීතියට අනුව, කහ පැහැති සංඥාව දිස්වන විට ඔබ රිය නැවැත්වීමේ සීමාව (Stop Line) පසුකර නොමැති නම් වහාම වාහනය නැවැත්විය යුතුය. සීමාව පසුකර ඇත්නම් ඉක්මනින් මංසන්ධියෙන් ඉවත් විය යුතුය.' }
-            ];
+        function sendCustomAIQuestion() {
+            const input = document.getElementById('ai-user-input');
+            const query = input.value.trim();
+            if (!query) return;
 
-            let step = 0;
-            let charIndex = 0;
+            appendAIMessage('user', query);
+            input.value = '';
+
+            // Generate AI Response
+            setTimeout(() => {
+                let answer = "දකුණු කොරියානු රථවාහන නීතියට අනුව, මෙය විභාගයේ ප්‍රධාන මාතෘකාවකි. කරුණාකර රථවාහන සංඥා සහ ආරක්ෂිත පියවර අනුගමනය කරන්න.";
+                if (query.includes('කහ') || query.includes('yellow')) {
+                    answer = "කහ පැහැති සංඥාව දිස්වන විට ඔබ Stop Line එක පසුකර නොමැති නම් වහාම වාහනය නැවැත්විය යුතුය. සීමාව පසුකර ඇත්නම් ඉක්මනින් මංසන්ධියෙන් ඉවත් විය යුතුය.";
+                } else if (query.includes('වේග') || query.includes('speed')) {
+                    answer = "කොරියාවේ සාමාන්‍ය නගර අභ්‍යන්තර මාර්ගවල උපරිම වේගය 50 km/h වන අතර, පාසල් සීමා (School Zones) තුළ උපරිම වේගය 30 km/h වේ. අධිවේගී මාර්ගවල 100-120 km/h වේ.";
+                } else if (query.includes('මද්‍යසාර') || query.includes('drunk') || query.includes('alcohol')) {
+                    answer = "Blood Alcohol Concentration (BAC) 0.03% හෝ ඊට වැඩි නම් බලපත්‍රය අත්හිටුවීම (Suspension) සිදු වන අතර, 0.08% හෝ ඊට වැඩි නම් බලපත්‍රය අවලංගු (Revocation) කරනු ලැබේ.";
+                }
+                appendAIMessage('assistant', answer);
+            }, 600);
+        }
+
+        function appendAIMessage(role, text) {
+            const container = document.getElementById('ai-messages-container');
+            const msgDiv = document.createElement('div');
             
-            function typeNext() {
-                if (step >= conversation.length) return;
-                
-                const msg = conversation[step];
-                let msgDiv = document.getElementById(`preview-msg-${step}`);
-                if (!msgDiv) {
-                    msgDiv = document.createElement('div');
-                    msgDiv.id = `preview-msg-${step}`;
-                    if (msg.role === 'user') {
-                        msgDiv.className = 'bg-slate-900/80 p-3 rounded-xl border border-slate-800/60 text-slate-300 max-w-[90%] self-start w-fit';
-                    } else {
-                        msgDiv.className = 'bg-indigo-950/40 p-3 rounded-xl border border-indigo-900/50 text-indigo-200 max-w-[90%] self-start w-fit flex gap-2 items-start';
-                        const iconSpan = document.createElement('span');
-                        iconSpan.className = 'text-purple-400 mt-0.5 flex-shrink-0';
-                        iconSpan.innerHTML = '<i class="fa-solid fa-robot"></i>';
-                        msgDiv.appendChild(iconSpan);
-                        
-                        const textSpan = document.createElement('span');
-                        textSpan.id = `preview-msg-text-${step}`;
-                        msgDiv.appendChild(textSpan);
-                    }
-                    chatLog.appendChild(msgDiv);
-                    chatLog.scrollTop = chatLog.scrollHeight;
-                }
-
-                const targetSpan = msg.role === 'user' ? msgDiv : document.getElementById(`preview-msg-text-${step}`);
-                
-                if (charIndex < msg.text.length) {
-                    if (msg.role === 'user') {
-                        targetSpan.innerText = msg.text.slice(0, charIndex + 1);
-                    } else {
-                        targetSpan.innerText = msg.text.slice(0, charIndex + 1);
-                    }
-                    charIndex++;
-                    aiTypingInterval = setTimeout(typeNext, 30);
-                } else {
-                    step++;
-                    charIndex = 0;
-                    aiTypingInterval = setTimeout(typeNext, 1200);
-                }
+            if (role === 'user') {
+                msgDiv.className = 'bg-slate-900 p-3 rounded-2xl border border-slate-800 text-slate-200 self-end max-w-[85%] font-medium';
+                msgDiv.innerText = text;
+            } else {
+                msgDiv.className = 'bg-indigo-950/40 p-3 rounded-2xl border border-indigo-900/50 text-indigo-200 self-start max-w-[90%] flex gap-2';
+                msgDiv.innerHTML = `<i class="fa-solid fa-robot text-purple-400 mt-0.5 flex-shrink-0"></i> <div><strong>AI Assistant:</strong> ${text}</div>`;
             }
 
-            typeNext();
+            container.appendChild(msgDiv);
+            const chatLog = document.getElementById('ai-chat-log');
+            chatLog.scrollTop = chatLog.scrollHeight;
         }
     </script>
 </body>
