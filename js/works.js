@@ -49,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
     frame.tabIndex = interactive ? 0 : -1;
     slider.disabled = interactive;
     phone.style.setProperty('--rotate-x', interactive ? '0deg' : '8deg');
-    if (interactive) rotate(0);
+    rotate(interactive ? 0 : -28);
     updateModeLabel();
   }
   stage.addEventListener('pointerdown', event => {
@@ -75,5 +75,16 @@ document.addEventListener('DOMContentLoaded', () => {
   reset.addEventListener('click', () => { setMode(false); rotate(-28); });
   mode.addEventListener('click', () => setMode(!interactive));
   window.addEventListener('languagechange', updateModeLabel);
-  rotate(-28);
+  function fitPhone() {
+    const scale = Math.min(1, (stage.clientWidth - 32) / 350);
+    phone.style.setProperty('--phone-scale', String(Math.max(.4, scale)));
+    stage.style.height = String(670 * Math.max(.4, scale)) + 'px';
+  }
+  if ('ResizeObserver' in window) {
+    new ResizeObserver(fitPhone).observe(stage);
+  } else {
+    window.addEventListener('resize', fitPhone);
+  }
+  fitPhone();
+  setMode(false);
 });

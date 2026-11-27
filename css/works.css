@@ -125,3 +125,32 @@
   background: linear-gradient(90deg, #667284, #cbd4e0);
   box-shadow: 0 1px 3px #182131;
 }
+
+/* Capture rotation gestures above every screen layer. */
+.phone-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  touch-action: pan-y;
+}
+.phone-stage.is-interactive::after { display: none; }
+.phone-stage:not(.is-interactive) .phone-screen { pointer-events: none; }
+.phone-stage { user-select: none; -webkit-user-select: none; }
+.phone-stage.is-interactive { user-select: auto; }
+.phone-stage.is-interactive .phone-model { transition: none; }
+.phone-front { overflow: hidden; }
+.phone-screen { isolation: isolate; }
+.phone-front, .phone-back { -webkit-backface-visibility: hidden; }
+#film-play { position: static; flex-shrink: 0; }
+.feature-film[hidden], .film-slide[hidden] { display: none !important; }
+.phone-model::before, .phone-model::after {
+  content: "";
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  height: 20px;
+  background: linear-gradient(#dce3ec, #788697, #414955);
+}
+.phone-model::before { top: -10px; transform: rotateX(90deg); }
+.phone-model::after { bottom: -10px; transform: rotateX(-90deg); }
