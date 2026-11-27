@@ -39,7 +39,18 @@
     }
   </script>
 </head>
-<body class="bg-[#030014] text-gray-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-hidden h-screen flex flex-col cyber-grid">
+<body class="tools-page bg-[#030014] text-gray-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-hidden h-screen flex flex-col cyber-grid">
+  <div class="language-bar" aria-label="Language selection">
+    <div class="language-bar-inner">
+      <span class="language-label"><i class="fas fa-language" aria-hidden="true"></i> Language / භාෂාව / 언어</span>
+      <div class="language-options" role="group" aria-label="Choose language">
+        <button type="button" data-language="si" lang="si" aria-pressed="false">සිංහල</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ko" lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Global Header Bar -->
   <header class="glass-panel border-b border-white/5 py-3 px-6 flex items-center justify-between flex-shrink-0 z-30">
@@ -65,16 +76,6 @@
     </nav>
 
     <div class="flex items-center space-x-4">
-      <!-- Language Selector Buttons -->
-      <div class="flex bg-black/40 rounded-lg p-1 border border-white/10 text-xs">
-        <button id="lang-en" class="px-3 py-1.5 rounded-md font-semibold transition duration-300 ease-in-out border border-transparent">
-          English
-        </button>
-        <button id="lang-si" class="px-3 py-1.5 rounded-md font-semibold transition duration-300 ease-in-out border border-transparent">
-          සිංහල
-        </button>
-      </div>
-
       <!-- Exit Button -->
       <a href="index.html" class="text-xs text-gray-400 hover:text-white px-3 py-1.5 rounded border border-white/10 hover:bg-white/5 transition">
         <i class="fas fa-arrow-left mr-2"></i>Exit Hub
@@ -83,7 +84,7 @@
   </header>
 
   <!-- Dashboard Workspace Container -->
-  <div class="flex-1 flex overflow-hidden relative z-10">
+  <div class="tools-workspace flex-1 flex overflow-hidden relative z-10">
 
     <!-- Left Sidebar: Bot Selection & Quick tools -->
     <aside class="w-80 glass-panel border-r border-white/5 flex flex-col flex-shrink-0 hidden lg:flex">
@@ -99,7 +100,7 @@
               <i class="fas fa-passport"></i>
             </div>
             <div>
-              <div class="text-xs font-bold font-display text-white tab-label">K-Visa Guide</div>
+              <div class="text-xs font-bold font-display text-white tab-label" data-localized="true">K-Visa Guide</div>
               <div class="text-[10px] text-gray-400 mt-0.5">Visa pathways &amp; checklists</div>
             </div>
           </div>
@@ -113,7 +114,7 @@
               <i class="fas fa-car"></i>
             </div>
             <div>
-              <div class="text-xs font-bold font-display text-white tab-label">K-Driving Licence</div>
+              <div class="text-xs font-bold font-display text-white tab-label" data-localized="true">K-Driving Licence</div>
               <div class="text-[10px] text-gray-400 mt-0.5">License exchange &amp; exams</div>
             </div>
           </div>
@@ -134,7 +135,7 @@
             <i class="fas fa-calculator text-cyan-400 text-lg group-hover:scale-110 transition duration-300"></i>
             <span class="text-[9px] font-mono text-cyan-300 uppercase">Interactive</span>
           </div>
-          <h4 class="text-xs font-bold text-white mt-2 mb-1" id="btn-quiz-text">Visa Eligibility Quiz</h4>
+          <h4 class="text-xs font-bold text-white mt-2 mb-1" id="btn-quiz-text" data-localized="true">Visa Eligibility Quiz</h4>
           <p class="text-[10px] text-gray-400 leading-normal font-light">Simulate E-9 to E-7-4 point conversion or check student visa transitions.</p>
         </div>
 
@@ -144,7 +145,7 @@
             <i class="fas fa-clipboard-check text-purple-400 text-lg group-hover:scale-110 transition duration-300"></i>
             <span class="text-[9px] font-mono text-purple-300 uppercase">Tracker</span>
           </div>
-          <h4 class="text-xs font-bold text-white mt-2 mb-1" id="btn-check-text">Licence Doc Tracker</h4>
+          <h4 class="text-xs font-bold text-white mt-2 mb-1" id="btn-check-text" data-localized="true">Licence Doc Tracker</h4>
           <p class="text-[10px] text-gray-400 leading-normal font-light">Follow the document checklist parameters to exchange Sri Lankan license.</p>
         </div>
       </div>
@@ -156,13 +157,13 @@
     </aside>
 
     <!-- Main Chat Interface Panel -->
-    <main class="flex-1 flex flex-col h-full bg-black/20 overflow-hidden">
+    <main class="tools-chat flex-1 flex flex-col h-full bg-black/20 overflow-hidden">
       
       <!-- Active Assistant Bar -->
       <div class="glass-panel px-6 py-4 border-b border-white/5 flex items-center justify-between flex-shrink-0">
         <div>
-          <h2 id="chatbot-title" class="text-sm font-bold text-white font-display">K-Visa Guide</h2>
-          <p id="chatbot-subtitle" class="text-[11px] text-gray-400 mt-0.5">Your automated assistant for South Korean visa pathways, requirements, and compliance.</p>
+          <h2 id="chatbot-title" data-localized="true" class="text-sm font-bold text-white font-display">K-Visa Guide</h2>
+          <p id="chatbot-subtitle" data-localized="true" class="text-[11px] text-gray-400 mt-0.5">Your automated assistant for South Korean visa pathways, requirements, and compliance.</p>
         </div>
         
         <!-- Mobile Dropdown Selector (visible only on small screens) -->
@@ -173,7 +174,7 @@
       </div>
 
       <!-- Chat bubbles log container -->
-      <div id="chat-history" class="flex-1 overflow-y-auto p-6 space-y-4">
+      <div id="chat-history" data-localized="true" class="flex-1 overflow-y-auto p-6 space-y-4">
         <!-- Messages loaded dynamically via JS -->
       </div>
 
@@ -186,7 +187,7 @@
       <!-- Suggestions Quick Chips container -->
       <div class="px-6 py-2 border-t border-white/5 bg-black/10 flex-shrink-0">
         <div class="text-[10px] text-gray-500 font-semibold uppercase tracking-widest mb-1.5">Suggested Queries</div>
-        <div id="suggestion-chips" class="flex flex-wrap gap-2">
+        <div id="suggestion-chips" data-localized="true" class="flex flex-wrap gap-2">
           <!-- Dynamically generated suggestions -->
         </div>
       </div>
@@ -194,7 +195,7 @@
       <!-- Message input tray -->
       <div class="p-4 border-t border-white/5 bg-[#030014] flex-shrink-0">
         <form id="chat-form" class="flex items-center space-x-3 max-w-4xl mx-auto">
-          <input type="text" id="chat-input" required autocomplete="off" class="flex-1 bg-black/40 border border-white/10 rounded-xl p-3 text-xs sm:text-sm text-gray-200 focus:border-cyan-500 focus:outline-none transition duration-300" placeholder="Ask about D-2 visa documents, points, or exchange process...">
+          <input type="text" id="chat-input" data-localized="true" required autocomplete="off" class="flex-1 bg-black/40 border border-white/10 rounded-xl p-3 text-xs sm:text-sm text-gray-200 focus:border-cyan-500 focus:outline-none transition duration-300" placeholder="Ask about D-2 visa documents, points, or exchange process...">
           <button type="submit" class="bg-cyan-600 hover:bg-cyan-500 text-white font-semibold font-display text-xs uppercase tracking-wider py-3 px-6 rounded-xl transition duration-300 flex items-center space-x-2">
             <i class="fas fa-paper-plane text-[10px]"></i>
             <span>Send</span>
@@ -205,11 +206,11 @@
     </main>
 
     <!-- Right Telemetry Panel: Hosts interactive widgets -->
-    <aside class="w-80 glass-panel border-l border-white/5 p-4 flex-shrink-0 hidden xl:block">
+    <aside class="tools-widgets w-80 glass-panel border-l border-white/5 p-4 flex-shrink-0">
       <div class="h-full flex flex-col justify-between">
         
         <!-- Live tool widget box -->
-        <div id="interactive-widget-box" class="glass-panel p-4 rounded-xl border border-white/5 flex-1 relative overflow-y-auto">
+        <div id="interactive-widget-box" data-localized="true" class="glass-panel p-4 rounded-xl border border-white/5 flex-1 relative overflow-y-auto">
           <!-- Loaded dynamically based on active chatbot -->
         </div>
 
@@ -227,6 +228,7 @@
   </div>
 
   <!-- Chatbot scripts -->
+  <script src="js/i18n.js"></script>
   <script src="js/chatbots.js"></script>
 
 </body>

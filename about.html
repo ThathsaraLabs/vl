@@ -40,6 +40,17 @@
   </script>
 </head>
 <body class="bg-[#030014] text-gray-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden cyber-grid">
+  <div class="language-bar" aria-label="Language selection">
+    <div class="language-bar-inner">
+      <span class="language-label"><i class="fas fa-language" aria-hidden="true"></i> Language / භාෂාව / 언어</span>
+      <div class="language-options" role="group" aria-label="Choose language">
+        <button type="button" data-language="si" lang="si" aria-pressed="false">සිංහල</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ko" lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Header Navigation -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-4">
@@ -71,7 +82,7 @@
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu">
+      <button id="mobile-menu-btn" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu">
         <i class="fas fa-bars text-xl"></i>
       </button>
 
@@ -163,7 +174,7 @@
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+      <div class="grid grid-cols-1 gap-8 max-w-2xl mx-auto">
         <!-- Founder & CEO -->
         <div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-cyan-500/40 glow-border transition-all duration-300 reveal-on-scroll flex flex-col sm:flex-row items-center gap-6 group">
           <div class="w-32 h-32 rounded-xl overflow-hidden flex-shrink-0 border border-white/10 relative group-hover:border-cyan-400 transition-all duration-300 bg-black/40">
@@ -173,7 +184,7 @@
           <div class="space-y-2 text-center sm:text-left">
             <h3 class="text-xl font-bold text-white font-display">Thathsara Nanayakkara</h3>
             <div class="text-[10px] text-gray-500 tracking-[0.15em] leading-snug font-medium">
-              BSc.Eng.(Hons)(SL), MEng(S.Korea)<br>
+              Phd(Reading), MEng(S.Korea), BSc.Engineering (Hons)(SL)<br>
               CEng, MIET(UK), AEng(ECSL), AMIE(SL), MIEEE
             </div>
             <div class="text-xs text-cyan-400 font-mono tracking-widest uppercase">
@@ -193,30 +204,6 @@
           </div>
         </div>
 
-        <!-- Co-Founder -->
-        <div class="glass-panel p-6 rounded-2xl border border-white/10 hover:border-purple-500/40 glow-border transition-all duration-300 reveal-on-scroll delay-100 flex flex-col sm:flex-row items-center gap-6 group">
-          <div class="w-32 h-32 rounded-xl overflow-hidden flex-shrink-0 border border-white/10 relative group-hover:border-purple-400 transition-all duration-300 bg-black/40">
-            <img src="assets/indunil.png" alt="Indunil Samayamanthtree" class="w-full h-full object-cover">
-            <div class="absolute inset-0 bg-gradient-to-t from-[#030014] to-transparent opacity-0 group-hover:opacity-60 transition duration-300"></div>
-          </div>
-          <div class="space-y-2 text-center sm:text-left">
-            <h3 class="text-xl font-bold text-white font-display">Indunil Samayamanthtree</h3>
-            <div class="text-xs text-purple-400 font-mono tracking-widest uppercase">
-              Co-Founder<br>Operations &amp; Business Development
-            </div>
-            <p class="text-xs text-gray-400 leading-relaxed font-light">
-              Supporting business operations, partnerships, client coordination, and company growth strategy.
-            </p>
-            <div class="pt-2 flex items-center justify-center sm:justify-start gap-4">
-              <a href="https://sites.google.com/view/indunilkorea/home" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-purple-400 transition duration-300" title="Indunil personal website">
-                <i class="fas fa-globe text-lg"></i>
-              </a>
-              <a href="https://www.linkedin.com/in/indunil-samayamanthree-a5797a412/" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-purple-400 transition duration-300" title="Indunil LinkedIn">
-                <i class="fab fa-linkedin text-lg"></i>
-              </a>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
   </section>
@@ -244,6 +231,7 @@
   </footer>
 
   <!-- Main scripts -->
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 
 </body>

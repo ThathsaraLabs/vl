@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (mobileMenuBtn && mobileMenu) {
     mobileMenuBtn.addEventListener('click', () => {
       mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!mobileMenu.classList.contains('hidden')));
       const icon = mobileMenuBtn.querySelector('i');
       if (icon) {
         if (mobileMenu.classList.contains('hidden')) {
@@ -23,6 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
     mobileLinks.forEach(link => {
       link.addEventListener('click', () => {
         mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
         const icon = mobileMenuBtn.querySelector('i');
         if (icon) {
           icon.className = 'fas fa-bars text-xl';
@@ -30,6 +32,15 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     });
   }
+
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mobileMenu && !mobileMenu.classList.contains('hidden')) {
+      mobileMenu.classList.add('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      mobileMenuBtn.querySelector('i').className = 'fas fa-bars text-xl';
+      mobileMenuBtn.focus();
+    }
+  });
 
   // 2. Navigation Blur Header on Scroll
   const header = document.getElementById('main-header');
@@ -153,22 +164,4 @@ document.addEventListener('DOMContentLoaded', () => {
     return re.test(String(email).toLowerCase());
   }
 
-  // 5. Hero Dynamic Typewriter Effect for Brand headline
-  const headlineElement = document.getElementById('typewriter-headline');
-  if (headlineElement) {
-    const text = headlineElement.textContent;
-    headlineElement.textContent = '';
-    let i = 0;
-    
-    function type() {
-      if (i < text.length) {
-        headlineElement.textContent += text.charAt(i);
-        i++;
-        setTimeout(type, 60);
-      }
-    }
-    
-    // Start typing after a short delay
-    setTimeout(type, 800);
-  }
 });

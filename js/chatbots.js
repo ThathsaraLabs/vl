@@ -30,6 +30,18 @@ const translations = {
   }
 };
 
+translations.ko = {
+  placeholder: '한국 비자 또는 운전면허에 대해 질문하세요...',
+  send: '보내기', typing: '도우미가 답변을 준비 중입니다...',
+  visaTitle: '한국 비자 안내',
+  visaSubtitle: '한국 비자 경로와 준비 서류를 안내하는 자동화 도우미입니다.',
+  drivingTitle: '한국 운전면허 안내',
+  drivingSubtitle: '면허 교환, 필기·실기시험, 준비 서류를 단계별로 안내합니다.',
+  welcomeVisa: '안녕하세요! 한국 비자 안내 도우미입니다. D-2 유학, D-10 구직, E-7 취업 및 E-9에서 E-7-4로의 변경에 관한 주제를 선택해 주세요.',
+  welcomeDriving: '안녕하세요! 한국 운전면허 안내 도우미입니다. 외국 면허 교환, 준비 서류 또는 한국 운전면허 시험에 대해 질문해 주세요.',
+  eligibilityBtn: '비자 자격 시뮬레이션', checklistBtn: '면허 준비 서류 확인'
+};
+
 // Conversation datasets
 const chatbotKnowledge = {
   visa: {
@@ -235,8 +247,22 @@ When visiting the Driving Licence Examination Office, make sure to bring:
 };
 
 // Application State
+chatbotKnowledge.visa.ko = [
+  { keywords: ['d-2', 'd2', '유학', '학생'], response: '### D-2 유학 비자\n대학 입학허가서, 학력 증빙, 재정 증빙 및 해당되는 언어·건강 관련 서류를 준비하세요. 학교와 관할 한국 대사관에서 신청 시점의 정확한 서류 목록을 확인하세요.' },
+  { keywords: ['e-9', 'e9', 'e-7-4', '점수', '변경'], response: '### E-9에서 E-7-4로 변경\n근무 경력, 한국어 능력, 소득, 고용주 추천 등 여러 조건을 확인해야 합니다. 아래 자격 도구는 단순 시뮬레이션이며 공식 심사를 대신하지 않습니다. 최신 요건은 출입국·외국인청에서 확인하세요.' },
+  { keywords: ['e-7', 'e7', '취업', '직장'], response: '### E-7 취업 비자\n직종, 학력·경력, 고용 계약 및 고용 기업의 요건을 함께 확인해야 합니다. 신청할 세부 비자 유형에 맞는 서류와 기준은 관할 출입국·외국인청에서 확인하세요.' },
+  { keywords: ['수수료', '비용', '가격'], response: '### 비자 수수료\n신청 유형, 체류 기간, 입국 횟수와 국적에 따라 수수료가 달라질 수 있습니다. 신청 전 관할 대사관 또는 출입국·외국인청에 정확한 금액을 확인하세요.' }
+];
+chatbotKnowledge.driving.ko = [
+  { keywords: ['교환', '스리랑카', '서류'], response: '### 외국 운전면허 교환\n아래 준비 서류 도구에서 면허증 원본, 여권, 외국인등록증 및 관련 증빙의 준비 상태를 표시할 수 있습니다. 면허 발급 국가와 신청자의 조건에 따른 정확한 서류 및 시험 요건은 운전면허시험장에 확인하세요.' },
+  { keywords: ['시험', '언어', '필기', '점수'], response: '### 한국 운전면허 시험\n면허 종류와 외국 면허 인정 여부에 따라 필요한 시험이 달라집니다. 필기시험 언어, 합격 기준, 예약 가능 일정은 한국도로교통공단 운전면허시험장에서 확인하세요.' }
+];
+window.addEventListener('languagechange', event => {
+  if (chatHistoryContainer) switchLanguage(event.detail.language);
+});
+
 let activeBot = "visa"; // "visa" or "driving"
-let activeLang = "en"; // "en" or "si"
+let activeLang = window.siteLanguage?.current || "en";
 let chatHistory = {
   visa: [],
   driving: []
@@ -331,24 +357,11 @@ function updateLanguageUI() {
   // Update tabs style
   if (botVisaTab) {
     const label = botVisaTab.querySelector('.tab-label');
-    if (label) label.textContent = activeLang === 'en' ? 'K-Visa Guide' : 'කොරියා වීසා';
+    if (label) label.textContent = dict.visaTitle;
   }
   if (botDrivingTab) {
     const label = botDrivingTab.querySelector('.tab-label');
-    if (label) label.textContent = activeLang === 'en' ? 'K-Driving Guide' : 'රියදුරු බලපත්‍ර';
-  }
-
-  // Active button styling
-  if (activeLang === 'en') {
-    langToggleEnBtn.classList.add('bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-400');
-    langToggleEnBtn.classList.remove('text-gray-400', 'border-transparent');
-    langToggleSiBtn.classList.remove('bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-400');
-    langToggleSiBtn.classList.add('text-gray-400', 'border-transparent');
-  } else {
-    langToggleSiBtn.classList.add('bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-400');
-    langToggleSiBtn.classList.remove('text-gray-400', 'border-transparent');
-    langToggleEnBtn.classList.remove('bg-cyan-500/20', 'border-cyan-500/50', 'text-cyan-400');
-    langToggleEnBtn.classList.add('text-gray-400', 'border-transparent');
+    if (label) label.textContent = dict.drivingTitle;
   }
 
   // Update specific Send button text
@@ -362,6 +375,8 @@ function updateLanguageUI() {
   const checkBtnText = document.getElementById('btn-check-text');
   if (quizBtnText) quizBtnText.textContent = dict.eligibilityBtn;
   if (checkBtnText) checkBtnText.textContent = dict.checklistBtn;
+
+  if (typingIndicator) typingIndicator.querySelector('span').textContent = dict.typing;
 
   // Re-render suggestions
   renderSuggestionChips();
@@ -407,6 +422,9 @@ function switchBot(bot) {
 function switchLanguage(lang) {
   if (activeLang === lang) return;
   activeLang = lang;
+  chatHistory = { visa: [], driving: [] };
+  chatHistoryContainer.innerHTML = '';
+  typingIndicator?.classList.add('hidden');
   
   // Wipe history on switch for clean transition, or translate existing items. We'll wipe and re-welcome for consistency
   chatHistory[activeBot] = [];
@@ -451,6 +469,8 @@ function renderSuggestionChips() {
     }
   };
 
+  prompts.visa.ko = ['D-2 유학 비자 서류', 'E-9에서 E-7-4로 변경', '비자 수수료', 'E-7 취업 비자'];
+  prompts.driving.ko = ['스리랑카 면허 교환', '필요한 서류', '한국 운전면허 필기시험', '시험 언어'];
   prompts[activeBot][activeLang].forEach(prompt => {
     const button = document.createElement('button');
     button.className = 'glass-panel px-3 py-1.5 text-xs text-left rounded-full text-cyan-300 border border-cyan-500/20 hover:border-cyan-500/50 hover:bg-cyan-500/10 transition duration-300 ease-in-out';
@@ -503,6 +523,9 @@ function handleUserSendMessage() {
   chatHistory[activeBot].push({ sender: 'user', text: text });
   chatInput.value = '';
 
+  const responseBot = activeBot;
+  const responseLanguage = activeLang;
+
   // Show typing state
   if (typingIndicator) typingIndicator.classList.remove('hidden');
   chatHistoryContainer.scrollTop = chatHistoryContainer.scrollHeight;
@@ -550,9 +573,16 @@ function handleUserSendMessage() {
     }
   }
 
+  if (activeLang === 'ko' && !chatbotKnowledge[activeBot].ko.some(item => item.keywords.some(word => query.includes(word)))) {
+    responseText = activeBot === 'visa'
+      ? '해당 질문에 대한 답변을 찾지 못했습니다. D-2 유학, E-7 취업, E-9에서 E-7-4로 변경 또는 수수료 중 하나를 선택해 주세요.'
+      : '해당 질문에 대한 답변을 찾지 못했습니다. 면허 교환, 준비 서류, 필기시험 또는 시험 언어 중 하나를 선택해 주세요.';
+  }
+
   // Simulate streaming response
   setTimeout(() => {
     if (typingIndicator) typingIndicator.classList.add('hidden');
+    if (activeBot !== responseBot || activeLang !== responseLanguage) return;
     addMessageToDOM('bot', responseText);
     chatHistory[activeBot].push({ sender: 'bot', text: responseText });
     chatHistoryContainer.scrollTop = chatHistoryContainer.scrollHeight;
@@ -597,7 +627,7 @@ function addMessageToDOM(sender, markdownText) {
 
 // Basic markdown-like regex parser for clean inline HTML elements
 function parseMiniMarkdown(text) {
-  let html = text;
+  let html = text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
   // Code block tags replace
   html = html.replace(/```([\s\S]*?)```/g, '<pre class="bg-black/50 font-mono text-xs p-3 rounded-lg my-2 border border-white/5 overflow-x-auto">$1</pre>');
   // Headers match
@@ -635,7 +665,7 @@ function renderVisaQuizWidget() {
   const widget = document.createElement('div');
   widget.className = 'space-y-4';
 
-  const isEn = activeLang === 'en';
+  const isEn = activeLang !== 'si';
 
   widget.innerHTML = `
     <h3 class="text-sm font-bold text-white font-display border-b border-white/10 pb-2">
@@ -681,6 +711,7 @@ function renderVisaQuizWidget() {
   `;
 
   widgetContainer.appendChild(widget);
+  window.siteLanguage?.translate(widget, true);
 
   // Bind calculation button
   const calcBtn = widget.querySelector('#calculate-btn');
@@ -749,6 +780,7 @@ function renderVisaQuizWidget() {
         }
       }
 
+      if (activeLang === 'ko') pathText = `선택한 조건의 시뮬레이션 결과: 약 ${score}점. 이 계산기는 간단한 예시이며 공식 자격 심사가 아닙니다. 현재 요건은 출입국·외국인청에서 확인하세요.`;
       resultDiv.innerHTML = pathText;
     });
   }
@@ -759,7 +791,7 @@ function renderDrivingChecklistWidget() {
   const widget = document.createElement('div');
   widget.className = 'space-y-4';
 
-  const isEn = activeLang === 'en';
+  const isEn = activeLang !== 'si';
 
   widget.innerHTML = `
     <h3 class="text-sm font-bold text-white font-display border-b border-white/10 pb-2">
@@ -807,11 +839,12 @@ function renderDrivingChecklistWidget() {
     </div>
 
     <div id="checklist-progress" class="p-2 text-[11px] text-center text-cyan-300 bg-cyan-950/20 border border-cyan-500/10 rounded mt-3">
-      0 / 7 Completed
+      ${activeLang === 'ko' ? '0 / 7 준비 완료' : isEn ? '0 / 7 Completed' : '0 / 7 ක් සූදානම් කර ඇත'}
     </div>
   `;
 
   widgetContainer.appendChild(widget);
+  window.siteLanguage?.translate(widget, true);
 
   // Bind checkbox state calculations
   const checkboxes = widget.querySelectorAll('input[type="checkbox"]');
@@ -833,6 +866,7 @@ function renderDrivingChecklistWidget() {
             : `${checkedCount} / 7 ක් සූදානම් කර ඇත`;
         }
       }
+      if (activeLang === 'ko') progressText.textContent = `${checkedCount} / 7 준비 완료`;
     });
   });
 }

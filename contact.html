@@ -40,6 +40,17 @@
   </script>
 </head>
 <body class="bg-[#030014] text-gray-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden cyber-grid">
+  <div class="language-bar" aria-label="Language selection">
+    <div class="language-bar-inner">
+      <span class="language-label"><i class="fas fa-language" aria-hidden="true"></i> Language / භාෂාව / 언어</span>
+      <div class="language-options" role="group" aria-label="Choose language">
+        <button type="button" data-language="si" lang="si" aria-pressed="false">සිංහල</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ko" lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+
 
   <!-- Header Navigation -->
   <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-4">
@@ -71,7 +82,7 @@
       </div>
 
       <!-- Mobile Menu Button -->
-      <button id="mobile-menu-btn" class="md:hidden text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu">
+      <button id="mobile-menu-btn" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu">
         <i class="fas fa-bars text-xl"></i>
       </button>
 
@@ -249,6 +260,7 @@
   </div>
 
   <!-- Main scripts -->
+  <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
 
 </body>
