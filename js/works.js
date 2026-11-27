@@ -24,8 +24,24 @@ document.addEventListener('DOMContentLoaded', () => {
     const label = interactive ? 'Rotate phone' : 'Interact with app';
     mode.querySelector('span').textContent = window.siteLanguage?.text(label) || label;
   }
+  const film = document.getElementById('feature-film');
+  const slides = Array.from(film.querySelectorAll('.film-slide'));
+  const playback = document.getElementById('film-play');
+  let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let scene = 0;
+  function refreshPlayback() { playback.textContent = paused ? '▶' : 'Ⅱ'; }
+  refreshPlayback();
+  playback.addEventListener('pointerdown', event => event.stopPropagation());
+  playback.addEventListener('click', () => { paused = !paused; refreshPlayback(); });
+  window.setInterval(() => {
+    if (paused || interactive || document.hidden) return;
+    slides[scene].hidden = true;
+    scene = (scene + 1) % slides.length;
+    slides[scene].hidden = false;
+  }, 3600);
   function setMode(value) {
     interactive = value;
+    film.hidden = interactive;
     finishDrag();
     stage.classList.toggle('is-interactive', interactive);
     mode.setAttribute('aria-pressed', String(interactive));
