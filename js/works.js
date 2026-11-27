@@ -76,15 +76,17 @@ document.addEventListener('DOMContentLoaded', () => {
   mode.addEventListener('click', () => setMode(!interactive));
   window.addEventListener('languagechange', updateModeLabel);
   function fitPhone() {
-    const scale = Math.min(1, (stage.clientWidth - 32) / 350);
-    phone.style.setProperty('--phone-scale', String(Math.max(.4, scale)));
-    stage.style.height = String(670 * Math.max(.4, scale)) + 'px';
+    const compact = window.matchMedia('(max-width: 600px)').matches;
+    const maxScale = compact ? .68 : 1;
+    const sideSpace = compact ? 64 : 32;
+    const scale = Math.max(.25, Math.min(maxScale, (stage.clientWidth - sideSpace) / 350));
+    phone.style.setProperty('--phone-scale', String(scale));
+    stage.style.height = String(670 * scale) + 'px';
   }
   if ('ResizeObserver' in window) {
     new ResizeObserver(fitPhone).observe(stage);
-  } else {
-    window.addEventListener('resize', fitPhone);
   }
+  window.addEventListener('resize', fitPhone);
   fitPhone();
   setMode(false);
 });
