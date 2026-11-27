@@ -7,10 +7,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const reset = document.getElementById('reset-preview');
   const mode = document.getElementById('preview-mode');
   const frame = document.getElementById('app-preview');
-  let rotation = -12;
+  let rotation = -28;
   let interactive = false;
   let drag = null;
-  const clamp = value => Math.max(-30, Math.min(30, value));
+  const clamp = value => Math.max(Number(slider.min), Math.min(Number(slider.max), value));
   function rotate(value) {
     rotation = clamp(Number(value));
     phone.style.setProperty('--rotate-y', `${rotation}deg`);
@@ -48,7 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
     frame.inert = !interactive;
     frame.tabIndex = interactive ? 0 : -1;
     slider.disabled = interactive;
-    phone.style.setProperty('--rotate-x', interactive ? '0deg' : '5deg');
+    phone.style.setProperty('--rotate-x', interactive ? '0deg' : '8deg');
     if (interactive) rotate(0);
     updateModeLabel();
   }
@@ -59,7 +59,7 @@ document.addEventListener('DOMContentLoaded', () => {
     stage.classList.add('is-dragging');
   });
   stage.addEventListener('pointermove', event => {
-    if (drag) rotate(drag.rotation + (event.clientX - drag.x) * .18);
+    if (drag) rotate(drag.rotation + (event.clientX - drag.x) * .32);
   });
   stage.addEventListener('pointerup', finishDrag);
   stage.addEventListener('pointercancel', finishDrag);
@@ -72,8 +72,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
   slider.addEventListener('input', () => rotate(slider.value));
-  reset.addEventListener('click', () => { setMode(false); rotate(-12); });
+  reset.addEventListener('click', () => { setMode(false); rotate(-28); });
   mode.addEventListener('click', () => setMode(!interactive));
   window.addEventListener('languagechange', updateModeLabel);
-  rotate(-12);
+  rotate(-28);
 });

@@ -15,7 +15,7 @@
   <!-- Custom Stylesheet -->
   <link rel="stylesheet" href="css/style.css">
   
-  <link rel="stylesheet" href="css/works.css">
+  <link rel="stylesheet" href="css/works.css?v=3">
 
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -113,6 +113,8 @@
           <div class="phone-model" id="phone-model">
             <div class="phone-side phone-side-left" aria-hidden="true"></div>
             <div class="phone-side phone-side-right" aria-hidden="true"></div>
+            <div class="phone-back" aria-hidden="true"></div>
+            <div class="phone-front">
             <div class="phone-screen">
               <iframe id="app-preview" title="Road Nuri live web app preview" src="https://roadnuri.vercel.app/" loading="lazy" tabindex="-1" inert referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
               <div class="feature-film" id="feature-film">
@@ -126,10 +128,11 @@
               <div class="phone-island" aria-hidden="true"><span></span></div>
               <div class="phone-home-bar" aria-hidden="true"></div>
             </div>
+            </div>
           </div>
         </div>
         <div class="preview-controls">
-          <div class="rotation-control"><label for="phone-rotation">Rotate preview</label><input id="phone-rotation" type="range" min="-30" max="30" value="-12" aria-label="Phone rotation"><button id="reset-preview" type="button" aria-label="Reset phone rotation"><i class="fas fa-rotate-left" aria-hidden="true"></i></button></div>
+          <div class="rotation-control"><label for="phone-rotation">Rotate preview</label><input id="phone-rotation" type="range" min="-58" max="58" value="-28" aria-label="Phone rotation"><button id="reset-preview" type="button" aria-label="Reset phone rotation"><i class="fas fa-rotate-left" aria-hidden="true"></i></button></div>
           <button class="preview-mode" id="preview-mode" type="button" aria-pressed="false"><i class="fas fa-hand-pointer" aria-hidden="true"></i><span>Interact with app</span></button>
         </div>
         <p class="preview-note">Drag to rotate. Switch to interact to try the app.</p>
@@ -184,7 +187,7 @@
   <!-- Main scripts -->
   <script src="js/i18n.js"></script>
   <script src="js/main.js"></script>
-  <script src="js/works.js"></script>
+  <script src="js/works.js?v=3"></script>
 
 </body>
 </html>

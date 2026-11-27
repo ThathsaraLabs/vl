@@ -13,7 +13,7 @@
 .phone-stage.is-interactive { cursor: default; }
 .stage-orbit { position: absolute; width: 96%; height: 42%; border: 1px solid #ffffff09; border-radius: 50%; transform: rotate(-30deg); z-index: -1; }
 .phone-shadow { position: absolute; width: 230px; height: 32px; bottom: 7px; background: #0009; filter: blur(18px); border-radius: 50%; }
-.phone-model { --rotate-y: -12deg; --rotate-x: 5deg; --phone-scale: 1; width: 310px; height: 638px; position: relative; border-radius: 48px; background: linear-gradient(110deg, #a3a7b5, #333846 8%, #939aa9 48%, #222735 91%, #9ca2af); padding: 7px; border: 1px solid #b5bacb99; transform: scale(var(--phone-scale)) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)); box-shadow: 16px 24px 40px #0007, inset 0 0 0 2px #10131c, 5px 0 0 #343b4b; transition: transform .18s ease-out; will-change: transform; }
+.phone-model { --rotate-y: -28deg; --rotate-x: 8deg; --phone-scale: 1; width: 310px; height: 638px; position: relative; transform-style: preserve-3d; transform: scale(var(--phone-scale)) rotateX(var(--rotate-x)) rotateY(var(--rotate-y)); transition: transform .18s ease-out; }
 .phone-stage.is-dragging .phone-model { transition: none; }
 .phone-screen { position: relative; width: 100%; height: 100%; border: 3px solid #05060a; border-radius: 40px; overflow: hidden; background: #f2f6fd; }
 .phone-screen iframe { position: absolute; top: 0; left: 0; width: 390px; height: 830px; max-width: none; border: 0; transform: scale(.74358974); transform-origin: 0 0; pointer-events: none; background: #f2f6fd; }
@@ -21,9 +21,9 @@
 .phone-island { position: absolute; top: 9px; left: 50%; transform: translateX(-50%); height: 22px; width: 88px; border-radius: 20px; background: #05060a; pointer-events: none; }
 .phone-island span { position: absolute; right: 8px; top: 7px; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #37557c, #101523); }
 .phone-home-bar { position: absolute; bottom: 6px; left: 50%; transform: translateX(-50%); width: 100px; height: 4px; border-radius: 5px; background: #1e293b; opacity: .75; pointer-events: none; }
-.phone-side { position: absolute; width: 3px; border-radius: 3px; background: linear-gradient(#7e8799, #303746); }
-.phone-side-left { left: -3px; top: 135px; height: 65px; box-shadow: 0 78px #4b5465; }
-.phone-side-right { right: -4px; top: 170px; height: 74px; }
+
+
+
 .preview-controls { display: flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 18px; }
 .rotation-control { display: flex; align-items: center; gap: 10px; }
 .rotation-control label { font-size: 11px; color: #b4bdcd; }
@@ -85,6 +85,43 @@
 .lesson-art { background:linear-gradient(140deg,#10435b,#40839b); color:white; text-align:center; padding:42px; font-size:30px; }
 .film-options { line-height:2; font-weight:600; }
 #film-play { position:absolute; bottom:24px; right:16px; height:44px; width:44px; border-radius:50%; color:white; background:#16344c; }
-.phone-model { background:linear-gradient(95deg,#454950,#ede9e2 2%,#696d74 4%,#292c32 48%,#bcbab7 96%,#454950); box-shadow:inset 0 0 0 1px #faf5e8aa, 3px 0 #97999c,6px 0 #555963,10px 12px 22px #0006,18px 32px 42px #0005; }
+
 @keyframes scene-in { from { opacity:.2; transform:translateY(14px); } to { opacity:1; transform:none; } }
 @media(prefers-reduced-motion:reduce){.film-slide {animation:none}}
+
+.phone-front, .phone-back {
+  position: absolute;
+  inset: 0;
+  border-radius: 48px;
+  backface-visibility: hidden;
+}
+.phone-front {
+  padding: 7px;
+  background: #171a21;
+  border: 1px solid #d5dbe3;
+  transform: translateZ(10px);
+}
+.phone-back {
+  background: linear-gradient(135deg, #8c97a8, #414a58);
+  border: 1px solid #aab5c5;
+  transform: rotateY(180deg) translateZ(10px);
+}
+.phone-side {
+  position: absolute;
+  width: 20px;
+  top: 34px;
+  bottom: 34px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #414955, #dce3ec 23%, #9ba7b7 68%, #4c5665);
+}
+.phone-side-left { left: -10px; transform: rotateY(-90deg); }
+.phone-side-right { right: -10px; transform: rotateY(90deg); }
+.phone-side::after {
+  content: "";
+  position: absolute;
+  inset: 110px 4px auto;
+  height: 62px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #667284, #cbd4e0);
+  box-shadow: 0 1px 3px #182131;
+}
