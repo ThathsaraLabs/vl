@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <link rel="icon" type="image/png" href="assets/logo.png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Our Works | Vector Labs AI</title>
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Explore our work: Road Nuri, a multilingual web app for Korean driving licence theory practice.">
+  <meta name="author" content="Vector Labs AI">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+  
+  <link rel="stylesheet" href="css/works.css">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cyber: {
+              bg: '#030014',
+              card: 'rgba(12, 6, 28, 0.6)',
+              cyan: '#06b6d4',
+              purple: '#8b5cf6',
+              text: '#f3f4f6',
+              accent: '#10b981'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Outfit', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#030014] text-gray-200 font-sans selection:bg-cyan-500/30 selection:text-cyan-200 overflow-x-hidden cyber-grid">
+  <div class="language-bar" aria-label="Language selection">
+    <div class="language-bar-inner">
+      <span class="language-label"><i class="fas fa-language" aria-hidden="true"></i> Language / භාෂාව / 언어</span>
+      <div class="language-options" role="group" aria-label="Choose language">
+        <button type="button" data-language="si" lang="si" aria-pressed="false">සිංහල</button>
+        <button type="button" data-language="en" lang="en" aria-pressed="true">English</button>
+        <button type="button" data-language="ko" lang="ko" aria-pressed="false">한국어</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Header Navigation -->
+  <header id="main-header" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent py-4">
+    <div class="max-w-7xl mx-auto px-6 flex items-center justify-between">
+      
+      <!-- Logo and Brand -->
+      <a href="index.html" class="flex items-center space-x-3 group">
+        <div class="w-10 h-10 rounded-lg overflow-hidden border border-cyan-500/30 flex items-center justify-center bg-black/40 group-hover:border-cyan-500 transition duration-300">
+          <img src="assets/logo.png" alt="Vector Labs AI Logo" class="w-8 h-8 object-contain">
+        </div>
+        <span class="text-xl font-bold font-display text-white tracking-wider group-hover:text-cyan-400 transition duration-300">
+          VECTOR LABS <span class="gradient-text-cyan-purple">AI</span>
+        </span>
+      </a>
+
+      <!-- Desktop Links -->
+      <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-gray-300">
+        <a href="index.html" class="hover:text-cyan-400 transition duration-300">Home</a>
+        <a href="about.html" class="hover:text-cyan-400 transition duration-300">About Us</a>
+        <a href="services.html" class="hover:text-cyan-400 transition duration-300">Services</a>
+        <a href="works.html" class="text-cyan-400 font-semibold transition duration-300" aria-current="page">Our Works</a>
+        <a href="contact.html" class="hover:text-cyan-400 transition duration-300">Contact</a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-controls="mobile-menu" aria-expanded="false" class="md:hidden text-gray-300 hover:text-white focus:outline-none" aria-label="Toggle Navigation Menu">
+        <i class="fas fa-bars text-xl"></i>
+      </button>
+
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden glass-panel-heavy mt-4 mx-6 rounded-xl border border-white/10 p-6 absolute left-0 right-0 shadow-2xl">
+      <nav class="flex flex-col space-y-4 text-center text-base font-semibold text-gray-300">
+        <a href="index.html" class="hover:text-cyan-400 py-2 border-b border-white/5 transition duration-300">Home</a>
+        <a href="about.html" class="hover:text-cyan-400 py-2 border-b border-white/5 transition duration-300">About Us</a>
+        <a href="services.html" class="hover:text-cyan-400 py-2 border-b border-white/5 transition duration-300">Services</a>
+        <a href="works.html" class="text-cyan-400 py-2 border-b border-white/5 transition duration-300" aria-current="page">Our Works</a>
+        <a href="contact.html" class="hover:text-cyan-400 py-2 border-b border-white/5 transition duration-300">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="works-main">
+    <section class="works-intro">
+      <p class="works-eyebrow">SELECTED WORK / 01</p>
+      <h1 class="font-display">Our Works</h1>
+      <p>Thoughtful technology. Practical experiences.</p>
+    </section>
+
+    <article class="project-showcase" aria-labelledby="roadnuri-title">
+      <div class="project-visual">
+        <div class="visual-topline"><span class="live-dot" aria-hidden="true"></span><span>LIVE WEB APP</span><span class="visual-index">01 / ROAD NURI</span></div>
+        <div class="phone-stage" id="phone-stage" tabindex="0" role="group" aria-label="3D phone preview. Drag horizontally or use the left and right arrow keys to rotate.">
+          <div class="stage-orbit" aria-hidden="true"></div>
+          <div class="phone-shadow" aria-hidden="true"></div>
+          <div class="phone-model" id="phone-model">
+            <div class="phone-side phone-side-left" aria-hidden="true"></div>
+            <div class="phone-side phone-side-right" aria-hidden="true"></div>
+            <div class="phone-screen">
+              <iframe id="app-preview" title="Road Nuri live web app preview" src="https://roadnuri.vercel.app/" loading="lazy" tabindex="-1" inert referrerpolicy="strict-origin-when-cross-origin" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"></iframe>
+              <div class="phone-island" aria-hidden="true"><span></span></div>
+              <div class="phone-home-bar" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+        <div class="preview-controls">
+          <div class="rotation-control"><label for="phone-rotation">Rotate preview</label><input id="phone-rotation" type="range" min="-30" max="30" value="-12" aria-label="Phone rotation"><button id="reset-preview" type="button" aria-label="Reset phone rotation"><i class="fas fa-rotate-left" aria-hidden="true"></i></button></div>
+          <button class="preview-mode" id="preview-mode" type="button" aria-pressed="false"><i class="fas fa-hand-pointer" aria-hidden="true"></i><span>Interact with app</span></button>
+        </div>
+        <p class="preview-note">Drag to rotate. Switch to interact to try the app.</p>
+        <p class="preview-fallback">Preview not loading? Open the full app using the link below.</p>
+      </div>
+
+      <div class="project-details">
+        <div class="project-category"><span>WEB APP</span><span class="version-tag">VERSION 2.0</span></div>
+        <h2 id="roadnuri-title" class="font-display">Road Nuri<span lang="ko">로드누리</span></h2>
+        <p class="project-subtitle">A clearer road to your Korean driving licence.</p>
+        <p class="project-description">A multilingual learning platform that helps learners prepare for South Korea's driving licence theory test, with exam practice and a free Sinhala video course in one accessible web app.</p>
+        <dl class="project-facts">
+          <div><dt>PLATFORM</dt><dd>Browser-based web app</dd></div>
+          <div><dt>FOCUS</dt><dd>Driving theory &amp; exam practice</dd></div>
+          <div><dt>ACCESS</dt><dd>Phone, tablet &amp; desktop</dd></div>
+        </dl>
+        <ul class="project-features">
+          <li><i class="fas fa-language" aria-hidden="true"></i><span>Multilingual exam practice</span></li>
+          <li><i class="fas fa-play-circle" aria-hidden="true"></i><span>Free Sinhala video course</span></li>
+          <li><i class="fas fa-globe" aria-hidden="true"></i><span>Open in your browser. No app installation needed.</span></li>
+        </ul>
+        <a class="project-launch" href="https://roadnuri.vercel.app/" target="_blank" rel="noopener noreferrer"><span>Open Web App</span><i class="fas fa-arrow-up-right-from-square" aria-hidden="true"></i></a>
+        <a class="project-url" href="https://roadnuri.vercel.app/" target="_blank" rel="noopener noreferrer">roadnuri.vercel.app <span aria-hidden="true">↗</span></a>
+        <p class="project-credit">Designed &amp; developed by Vector Labs AI</p>
+      </div>
+    </article>
+    <section class="works-contact"><p>Have a project in mind?</p><a href="contact.html"><span>Let’s build something useful.</span> <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <!-- Footer Section -->
+  <footer class="py-12 relative bg-[#02000a]/90 border-t border-white/5 z-10">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+      <div>
+        &copy; 2026 Vector Labs AI. All rights reserved.
+      </div>
+      <div class="flex space-x-6">
+        <a href="index.html" class="hover:text-cyan-400 transition">Home</a>
+        <a href="services.html" class="hover:text-cyan-400 transition">Services</a>
+        <a href="works.html" class="text-cyan-400 transition" aria-current="page">Our Works</a>
+        <a href="contact.html" class="hover:text-cyan-400 transition">Contact</a>
+      </div>
+      <div class="flex space-x-4">
+        <a href="https://www.facebook.com/profile.php?id=61578423521942" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-cyan-400 transition duration-300" title="Vector Labs AI Facebook">
+          <i class="fab fa-facebook text-lg"></i>
+        </a>
+        <a href="https://www.linkedin.com/company/vector-labs-ai-sol/?viewAsMember=true" target="_blank" rel="noopener noreferrer" class="text-gray-500 hover:text-cyan-400 transition duration-300" title="Vector Labs AI LinkedIn">
+          <i class="fab fa-linkedin text-lg"></i>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Main scripts -->
+  <script src="js/i18n.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/works.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,63 @@
+// A lightweight 3D device presentation, with a separate live-app interaction mode.
+document.addEventListener('DOMContentLoaded', () => {
+  const stage = document.getElementById('phone-stage');
+  if (!stage) return;
+  const phone = document.getElementById('phone-model');
+  const slider = document.getElementById('phone-rotation');
+  const reset = document.getElementById('reset-preview');
+  const mode = document.getElementById('preview-mode');
+  const frame = document.getElementById('app-preview');
+  let rotation = -12;
+  let interactive = false;
+  let drag = null;
+  const clamp = value => Math.max(-30, Math.min(30, value));
+  function rotate(value) {
+    rotation = clamp(Number(value));
+    phone.style.setProperty('--rotate-y', `${rotation}deg`);
+    slider.value = String(Math.round(rotation));
+  }
+  function finishDrag() {
+    drag = null;
+    stage.classList.remove('is-dragging');
+  }
+  function updateModeLabel() {
+    const label = interactive ? 'Rotate phone' : 'Interact with app';
+    mode.querySelector('span').textContent = window.siteLanguage?.text(label) || label;
+  }
+  function setMode(value) {
+    interactive = value;
+    finishDrag();
+    stage.classList.toggle('is-interactive', interactive);
+    mode.setAttribute('aria-pressed', String(interactive));
+    frame.inert = !interactive;
+    frame.tabIndex = interactive ? 0 : -1;
+    slider.disabled = interactive;
+    phone.style.setProperty('--rotate-x', interactive ? '0deg' : '5deg');
+    if (interactive) rotate(0);
+    updateModeLabel();
+  }
+  stage.addEventListener('pointerdown', event => {
+    if (interactive || (event.pointerType === 'mouse' && event.button !== 0)) return;
+    drag = { x: event.clientX, rotation };
+    stage.setPointerCapture(event.pointerId);
+    stage.classList.add('is-dragging');
+  });
+  stage.addEventListener('pointermove', event => {
+    if (drag) rotate(drag.rotation + (event.clientX - drag.x) * .18);
+  });
+  stage.addEventListener('pointerup', finishDrag);
+  stage.addEventListener('pointercancel', finishDrag);
+  stage.addEventListener('lostpointercapture', finishDrag);
+  stage.addEventListener('keydown', event => {
+    if (interactive) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      rotate(rotation + (event.key === 'ArrowLeft' ? -3 : 3));
+    }
+  });
+  slider.addEventListener('input', () => rotate(slider.value));
+  reset.addEventListener('click', () => { setMode(false); rotate(-12); });
+  mode.addEventListener('click', () => setMode(!interactive));
+  window.addEventListener('languagechange', updateModeLabel);
+  rotate(-12);
+});
